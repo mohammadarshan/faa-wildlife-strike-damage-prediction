@@ -44,6 +44,10 @@ reports/results/  result tables and tuned settings (the CSVs are ignored by git)
 | `cost_thresholds.py` | Cost-sensitive threshold curves for cost ratios 3:1 to 10:1 |
 | `final_predictions.py` | Fit the final models and save their predicted probabilities |
 | `calibration.py` | Recalibrate the probabilities on validation (shift, Platt, isotonic) |
+| `bootstrap_compare.py` | Model comparison with bootstrap intervals and paired differences |
+| `slices.py` | Slice analysis by phase of flight, species size, region and more |
+| `shap_groups.py` | Grouped SHAP and permutation importance, overall and by slice |
+| `test_evaluation.py` | One-time evaluation on the 2025 test year (calibration and cost-sensitive thresholds) |
 
 ## Setup
 Python 3.11 or newer.
@@ -69,6 +73,11 @@ python -m src.explainability       # SHAP and permutation importance
 python -m src.cost_thresholds      # cost-sensitive thresholds
 python -m src.final_predictions    # final models' probabilities (about 10 min)
 python -m src.calibration          # calibration on validation
+python -m src.bootstrap_compare    # model comparison with intervals
+python -m src.slices               # slice analysis
+python -m src.shap_groups          # grouped SHAP and permutation importance
+python -m src.final_predictions --include-test   # ONCE, at the very end
+python -m src.test_evaluation      # ONCE, at the very end
 ```
 Result file names do not include the split scheme, so running a script with `--scheme all_years` or `--scheme random` overwrites the main-split results. Copy `reports/results/` and `reports/figures/` first.
 
