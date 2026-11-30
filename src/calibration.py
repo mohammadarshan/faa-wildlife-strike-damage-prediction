@@ -195,4 +195,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # Run the imported copy of this module, so that the calibrators saved to calibrators.joblib are stored under the
+    # name 'src.calibration' and can be loaded from other scripts (classes defined in a script are stored as '__main__').
+    from src.calibration import main as _main
+    _main()
