@@ -1,0 +1,411 @@
+{
+  "scheme": "main",
+  "shap_sample_size": 10000,
+  "perm_repeats": 5,
+  "catboost_native": {
+    "val_pr_auc": 0.4186621853935134,
+    "fit_seconds": 111.2,
+    "top_15_shap": [
+      {
+        "rank": 1,
+        "feature": "OPID",
+        "mean_abs_shap": 0.29910136364812623,
+        "mean_shap": 0.0327023678371753,
+        "std_shap": 0.33587160318220555
+      },
+      {
+        "rank": 2,
+        "feature": "SIZE",
+        "mean_abs_shap": 0.27091920542707437,
+        "mean_shap": -0.011996069415444371,
+        "std_shap": 0.32510295209554274
+      },
+      {
+        "rank": 3,
+        "feature": "NUM_ENGS",
+        "mean_abs_shap": 0.2415708223645686,
+        "mean_shap": 0.047203670609173486,
+        "std_shap": 0.2459621015544385
+      },
+      {
+        "rank": 4,
+        "feature": "SPECIES",
+        "mean_abs_shap": 0.21089536648780968,
+        "mean_shap": -0.0259748623546943,
+        "std_shap": 0.31522032210279954
+      },
+      {
+        "rank": 5,
+        "feature": "AC_CLASS",
+        "mean_abs_shap": 0.18103670351566145,
+        "mean_shap": 0.028351181775374674,
+        "std_shap": 0.1900654027817456
+      },
+      {
+        "rank": 6,
+        "feature": "AIRCRAFT",
+        "mean_abs_shap": 0.1642915551018216,
+        "mean_shap": -0.008081384985848376,
+        "std_shap": 0.1890419554103718
+      },
+      {
+        "rank": 7,
+        "feature": "AC_MASS",
+        "mean_abs_shap": 0.16270895304171365,
+        "mean_shap": -0.01097734309195532,
+        "std_shap": 0.18230722604694954
+      },
+      {
+        "rank": 8,
+        "feature": "AMA",
+        "mean_abs_shap": 0.14716662140452152,
+        "mean_shap": -0.002820557110585792,
+        "std_shap": 0.18344534939823534
+      },
+      {
+        "rank": 9,
+        "feature": "PHASE_OF_FLIGHT",
+        "mean_abs_shap": 0.1443043293801131,
+        "mean_shap": 0.008598027845037486,
+        "std_shap": 0.19226280054238443
+      },
+      {
+        "rank": 10,
+        "feature": "TYPE_ENG",
+        "mean_abs_shap": 0.1268113327471845,
+        "mean_shap": -0.009521843637578914,
+        "std_shap": 0.14805936599662667
+      },
+      {
+        "rank": 11,
+        "feature": "RUNWAY",
+        "mean_abs_shap": 0.12496453476139038,
+        "mean_shap": 0.015555876958350206,
+        "std_shap": 0.1529992529036109
+      },
+      {
+        "rank": 12,
+        "feature": "EMO",
+        "mean_abs_shap": 0.10636015258455679,
+        "mean_shap": -0.02942434456793583,
+        "std_shap": 0.13193265026429069
+      },
+      {
+        "rank": 13,
+        "feature": "HEIGHT",
+        "mean_abs_shap": 0.09325554539591106,
+        "mean_shap": -0.013938966088826894,
+        "std_shap": 0.1335888664468211
+      },
+      {
+        "rank": 14,
+        "feature": "ENG_1_POS",
+        "mean_abs_shap": 0.08663474794562574,
+        "mean_shap": -0.006110671115751384,
+        "std_shap": 0.10294417996977893
+      },
+      {
+        "rank": 15,
+        "feature": "SKY",
+        "mean_abs_shap": 0.08419855632725062,
+        "mean_shap": 0.002491437716233102,
+        "std_shap": 0.09535204636246061
+      }
+    ],
+    "top_15_permutation": [
+      {
+        "rank": 1,
+        "feature": "SPECIES",
+        "pr_auc_drop_mean": 0.12417118873595126,
+        "pr_auc_drop_std": 0.0027973167822269813
+      },
+      {
+        "rank": 2,
+        "feature": "SIZE",
+        "pr_auc_drop_mean": 0.051734796200548695,
+        "pr_auc_drop_std": 0.0036633148001100103
+      },
+      {
+        "rank": 3,
+        "feature": "PHASE_OF_FLIGHT",
+        "pr_auc_drop_mean": 0.022821617259061643,
+        "pr_auc_drop_std": 0.002270941604891369
+      },
+      {
+        "rank": 4,
+        "feature": "OPID",
+        "pr_auc_drop_mean": 0.019291515367024493,
+        "pr_auc_drop_std": 0.0015866825272597253
+      },
+      {
+        "rank": 5,
+        "feature": "HEIGHT",
+        "pr_auc_drop_mean": 0.014675068754910725,
+        "pr_auc_drop_std": 0.0022573861282017653
+      },
+      {
+        "rank": 6,
+        "feature": "SPEED",
+        "pr_auc_drop_mean": 0.011190411425528946,
+        "pr_auc_drop_std": 0.0015916855332164285
+      },
+      {
+        "rank": 7,
+        "feature": "AMA",
+        "pr_auc_drop_mean": 0.008248426017667843,
+        "pr_auc_drop_std": 0.0004401232381348367
+      },
+      {
+        "rank": 8,
+        "feature": "species_unknown",
+        "pr_auc_drop_mean": 0.00811575811390205,
+        "pr_auc_drop_std": 0.0007665467040086819
+      },
+      {
+        "rank": 9,
+        "feature": "AIRPORT_ID",
+        "pr_auc_drop_mean": 0.006302314117210495,
+        "pr_auc_drop_std": 0.0005015225201570135
+      },
+      {
+        "rank": 10,
+        "feature": "ENG_1_POS",
+        "pr_auc_drop_mean": 0.005379358418956459,
+        "pr_auc_drop_std": 0.0011660124071685089
+      },
+      {
+        "rank": 11,
+        "feature": "DISTANCE",
+        "pr_auc_drop_mean": 0.003970186413728061,
+        "pr_auc_drop_std": 0.0015524194264009475
+      },
+      {
+        "rank": 12,
+        "feature": "AIRCRAFT",
+        "pr_auc_drop_mean": 0.003716169693494931,
+        "pr_auc_drop_std": 0.0006419141809066497
+      },
+      {
+        "rank": 13,
+        "feature": "TYPE_ENG",
+        "pr_auc_drop_mean": 0.0032863562970141813,
+        "pr_auc_drop_std": 0.0008781783797725031
+      },
+      {
+        "rank": 14,
+        "feature": "AC_CLASS",
+        "pr_auc_drop_mean": 0.0030174137060955063,
+        "pr_auc_drop_std": 0.0007020839920435627
+      },
+      {
+        "rank": 15,
+        "feature": "TIME_OF_DAY",
+        "pr_auc_drop_mean": 0.0028757457602719195,
+        "pr_auc_drop_std": 0.0006446371956077653
+      }
+    ]
+  },
+  "xgb_encoded": {
+    "val_pr_auc": 0.41046677019278555,
+    "fit_seconds": 7.35,
+    "top_15_shap": [
+      {
+        "rank": 1,
+        "feature": "AIRCRAFT_freq",
+        "mean_abs_shap": 0.9327135682106018,
+        "mean_shap": -0.7335378527641296,
+        "std_shap": 1.3338241577148438
+      },
+      {
+        "rank": 2,
+        "feature": "OPID_freq",
+        "mean_abs_shap": 0.5113634467124939,
+        "mean_shap": -0.350495845079422,
+        "std_shap": 0.6698915958404541
+      },
+      {
+        "rank": 3,
+        "feature": "SIZE_Small",
+        "mean_abs_shap": 0.4465230405330658,
+        "mean_shap": -0.17649610340595245,
+        "std_shap": 0.4318118095397949
+      },
+      {
+        "rank": 4,
+        "feature": "SPECIES_freq",
+        "mean_abs_shap": 0.22584496438503265,
+        "mean_shap": -0.0660105049610138,
+        "std_shap": 0.2594381272792816
+      },
+      {
+        "rank": 5,
+        "feature": "SIZE_Large",
+        "mean_abs_shap": 0.1381397694349289,
+        "mean_shap": -0.06820467859506607,
+        "std_shap": 0.19879938662052155
+      },
+      {
+        "rank": 6,
+        "feature": "AC_MASS",
+        "mean_abs_shap": 0.12637044489383698,
+        "mean_shap": -0.06051481142640114,
+        "std_shap": 0.14965380728244781
+      },
+      {
+        "rank": 7,
+        "feature": "INCIDENT_MONTH",
+        "mean_abs_shap": 0.12515775859355927,
+        "mean_shap": -0.03184601664543152,
+        "std_shap": 0.13364793360233307
+      },
+      {
+        "rank": 8,
+        "feature": "RUNWAY_freq",
+        "mean_abs_shap": 0.12362868338823318,
+        "mean_shap": -0.03209347650408745,
+        "std_shap": 0.13379167020320892
+      },
+      {
+        "rank": 9,
+        "feature": "HEIGHT",
+        "mean_abs_shap": 0.09818940609693527,
+        "mean_shap": -0.046834733337163925,
+        "std_shap": 0.13059982657432556
+      },
+      {
+        "rank": 10,
+        "feature": "AIRPORT_ID_freq",
+        "mean_abs_shap": 0.09748737514019012,
+        "mean_shap": -0.046794962137937546,
+        "std_shap": 0.13183723390102386
+      },
+      {
+        "rank": 11,
+        "feature": "missingindicator_SPEED",
+        "mean_abs_shap": 0.09449617564678192,
+        "mean_shap": -0.05405042693018913,
+        "std_shap": 0.08618450164794922
+      },
+      {
+        "rank": 12,
+        "feature": "SIZE__blank",
+        "mean_abs_shap": 0.09402745962142944,
+        "mean_shap": -0.004490811377763748,
+        "std_shap": 0.12492132186889648
+      },
+      {
+        "rank": 13,
+        "feature": "SIZE_Medium",
+        "mean_abs_shap": 0.0929405689239502,
+        "mean_shap": -0.035461701452732086,
+        "std_shap": 0.11883403360843658
+      },
+      {
+        "rank": 14,
+        "feature": "missingindicator_DISTANCE",
+        "mean_abs_shap": 0.0862184539437294,
+        "mean_shap": -0.03160322085022926,
+        "std_shap": 0.08647385239601135
+      },
+      {
+        "rank": 15,
+        "feature": "DISTANCE",
+        "mean_abs_shap": 0.07601764053106308,
+        "mean_shap": -0.0328756608068943,
+        "std_shap": 0.08960295468568802
+      }
+    ],
+    "top_15_permutation": [
+      {
+        "rank": 1,
+        "feature": "SIZE_Small",
+        "pr_auc_drop_mean": 0.08605403400681204,
+        "pr_auc_drop_std": 0.0063829551723509825
+      },
+      {
+        "rank": 2,
+        "feature": "AIRCRAFT_freq",
+        "pr_auc_drop_mean": 0.07219983137003819,
+        "pr_auc_drop_std": 0.006665349082467
+      },
+      {
+        "rank": 3,
+        "feature": "SIZE_Large",
+        "pr_auc_drop_mean": 0.06226306843596986,
+        "pr_auc_drop_std": 0.0008429848920176498
+      },
+      {
+        "rank": 4,
+        "feature": "SPECIES_freq",
+        "pr_auc_drop_mean": 0.05445038905336702,
+        "pr_auc_drop_std": 0.003835617056766761
+      },
+      {
+        "rank": 5,
+        "feature": "HEIGHT",
+        "pr_auc_drop_mean": 0.03990096766206937,
+        "pr_auc_drop_std": 0.0028938122757995823
+      },
+      {
+        "rank": 6,
+        "feature": "AC_MASS",
+        "pr_auc_drop_mean": 0.020826386945432984,
+        "pr_auc_drop_std": 0.0015174568583723816
+      },
+      {
+        "rank": 7,
+        "feature": "OPID_freq",
+        "pr_auc_drop_mean": 0.018845776548332915,
+        "pr_auc_drop_std": 0.002374651237471802
+      },
+      {
+        "rank": 8,
+        "feature": "AIRPORT_ID_freq",
+        "pr_auc_drop_mean": 0.017786999694649308,
+        "pr_auc_drop_std": 0.0015897417828787922
+      },
+      {
+        "rank": 9,
+        "feature": "SIZE_Medium",
+        "pr_auc_drop_mean": 0.011022379887803557,
+        "pr_auc_drop_std": 0.0015288938968562574
+      },
+      {
+        "rank": 10,
+        "feature": "missingindicator_SPEED",
+        "pr_auc_drop_mean": 0.006940204276916806,
+        "pr_auc_drop_std": 0.0011093341946473855
+      },
+      {
+        "rank": 11,
+        "feature": "PHASE_OF_FLIGHT_Climb",
+        "pr_auc_drop_mean": 0.00648029165597599,
+        "pr_auc_drop_std": 0.0011843772767469415
+      },
+      {
+        "rank": 12,
+        "feature": "SIZE__blank",
+        "pr_auc_drop_mean": 0.006439731496179035,
+        "pr_auc_drop_std": 0.0018108062217780578
+      },
+      {
+        "rank": 13,
+        "feature": "AMA_freq",
+        "pr_auc_drop_mean": 0.006055116955430939,
+        "pr_auc_drop_std": 0.0008894677312574856
+      },
+      {
+        "rank": 14,
+        "feature": "INCIDENT_MONTH",
+        "pr_auc_drop_mean": 0.004827705420557793,
+        "pr_auc_drop_std": 0.000819475958505065
+      },
+      {
+        "rank": 15,
+        "feature": "DISTANCE",
+        "pr_auc_drop_mean": 0.0047388578748574495,
+        "pr_auc_drop_std": 0.001058147416934209
+      }
+    ]
+  }
+}
