@@ -1,0 +1,741 @@
+{
+  "quick": false,
+  "preimpact_vs_full": [
+    {
+      "feature_set": "Full (31 features)",
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.41046677019278555,
+      "roc_auc": 0.8977564225656467,
+      "brier": 0.02699416874520913,
+      "recall_at_p30": 0.5799352750809061,
+      "recall_at_p50": 0.3857605177993528,
+      "f1_best": 0.44367657221838286,
+      "savings_5to1": 33.825242718446596,
+      "savings_10to1": 44.67961165048544
+    },
+    {
+      "feature_set": "Full (31 features)",
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.4116019669992694,
+      "roc_auc": 0.8989527326307813,
+      "brier": 0.02694347393006356,
+      "recall_at_p30": 0.5766990291262136,
+      "recall_at_p50": 0.3851132686084142,
+      "f1_best": 0.44786096256684493,
+      "savings_5to1": 34.11003236245955,
+      "savings_10to1": 44.72491909385113
+    },
+    {
+      "feature_set": "Full (31 features)",
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.4183201304090968,
+      "roc_auc": 0.8979677370729385,
+      "brier": 0.026745567504019692,
+      "recall_at_p30": 0.6032362459546926,
+      "recall_at_p50": 0.3818770226537217,
+      "f1_best": 0.454998339422119,
+      "savings_5to1": 36.6084142394822,
+      "savings_10to1": 46.4336569579288
+    },
+    {
+      "feature_set": "Full (31 features)",
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.3930936132283849,
+      "roc_auc": 0.8915598852720086,
+      "brier": 0.027548734504387645,
+      "recall_at_p30": 0.5559870550161812,
+      "recall_at_p50": 0.37087378640776697,
+      "f1_best": 0.43469910371318815,
+      "savings_5to1": 32.20711974110032,
+      "savings_10to1": 42.970873786407765
+    },
+    {
+      "feature_set": "Full (31 features)",
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.33223250284974826,
+      "roc_auc": 0.8707268879808283,
+      "brier": 0.02895297770700826,
+      "recall_at_p30": 0.484789644012945,
+      "recall_at_p50": 0.27055016181229774,
+      "f1_best": 0.39783232387631484,
+      "savings_5to1": 27.80582524271844,
+      "savings_10to1": 39.3462783171521
+    },
+    {
+      "feature_set": "Pre-impact only (no SPECIES/SIZE)",
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.27411591052400175,
+      "roc_auc": 0.8512581738253246,
+      "brier": 0.030705092633694045,
+      "recall_at_p30": 0.33980582524271846,
+      "recall_at_p50": 0.16375404530744336,
+      "f1_best": 0.32375478927203066,
+      "savings_5to1": 18.77022653721682,
+      "savings_10to1": 30.459546925566336
+    },
+    {
+      "feature_set": "Pre-impact only (no SPECIES/SIZE)",
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.27696185235163706,
+      "roc_auc": 0.8517826956213388,
+      "brier": 0.03064509946795078,
+      "recall_at_p30": 0.34951456310679613,
+      "recall_at_p50": 0.16763754045307444,
+      "f1_best": 0.32682291666666663,
+      "savings_5to1": 19.093851132686076,
+      "savings_10to1": 30.601941747572805
+    },
+    {
+      "feature_set": "Pre-impact only (no SPECIES/SIZE)",
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.26839218866097164,
+      "roc_auc": 0.8469168932550899,
+      "brier": 0.030698036437007574,
+      "recall_at_p30": 0.3585760517799353,
+      "recall_at_p50": 0.143042071197411,
+      "f1_best": 0.3278879813302217,
+      "savings_5to1": 19.14563106796117,
+      "savings_10to1": 30.271844660194176
+    },
+    {
+      "feature_set": "Pre-impact only (no SPECIES/SIZE)",
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.26528976682601924,
+      "roc_auc": 0.8451209159676989,
+      "brier": 0.030958581613463786,
+      "recall_at_p30": 0.34692556634304206,
+      "recall_at_p50": 0.13203883495145632,
+      "f1_best": 0.3242442205097807,
+      "savings_5to1": 18.653721682847895,
+      "savings_10to1": 29.915857605177994
+    },
+    {
+      "feature_set": "Pre-impact only (no SPECIES/SIZE)",
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.15727628427418788,
+      "roc_auc": 0.8056708393500881,
+      "brier": 0.033191315765074794,
+      "recall_at_p30": 0.11326860841423948,
+      "recall_at_p50": 0.001941747572815534,
+      "f1_best": 0.24867469879518073,
+      "savings_5to1": 8.025889967637541,
+      "savings_10to1": 20.233009708737857
+    }
+  ],
+  "completeness_only_models": [
+    {
+      "model": "Completeness-Only (LightGBM, no feature values)",
+      "pr_auc": 0.13179423046150082,
+      "roc_auc": 0.7783909933662079,
+      "brier": 0.03365450636110577,
+      "recall_at_p30": 0.02524271844660194,
+      "f1_best": 0.20991415120465243
+    },
+    {
+      "model": "Completeness-Only (LogReg, no feature values)",
+      "pr_auc": 0.12179805818565546,
+      "roc_auc": 0.7706750494782065,
+      "brier": 0.033950457606513475,
+      "recall_at_p30": 0.0,
+      "f1_best": 0.20367682631833575
+    }
+  ],
+  "missingness_ablation_all_boosting": [
+    {
+      "model": "XGBoost (with missing ind.)",
+      "pr_auc": 0.40428114497050555,
+      "roc_auc": 0.8968190409805006,
+      "brier": 0.027165971400184088,
+      "f1_best": 0.4398416082851051
+    },
+    {
+      "model": "LightGBM (with missing ind.)",
+      "pr_auc": 0.4009488090791996,
+      "roc_auc": 0.8950092939658351,
+      "brier": 0.027220371643703823,
+      "f1_best": 0.43836498229803667
+    },
+    {
+      "model": "CatBoost encoded (with missing ind.)",
+      "pr_auc": 0.40241320033644384,
+      "roc_auc": 0.8925711001187989,
+      "brier": 0.02724910529648845,
+      "f1_best": 0.43795141168745894
+    },
+    {
+      "model": "CatBoost native (with missing ind.)",
+      "pr_auc": 0.4182464298034407,
+      "roc_auc": 0.897583608887899,
+      "brier": 0.02678507836878133,
+      "f1_best": 0.45024570024570026
+    },
+    {
+      "model": "XGBoost (no missing ind.)",
+      "pr_auc": 0.40109607956914156,
+      "roc_auc": 0.8920759420061652,
+      "brier": 0.02726592154399697,
+      "f1_best": 0.4400132934529744
+    },
+    {
+      "model": "LightGBM (no missing ind.)",
+      "pr_auc": 0.39814879760811855,
+      "roc_auc": 0.8937231726347753,
+      "brier": 0.027343556922154597,
+      "f1_best": 0.43017329255861364
+    },
+    {
+      "model": "CatBoost encoded (no missing ind.)",
+      "pr_auc": 0.39883302064964565,
+      "roc_auc": 0.8920053011449756,
+      "brier": 0.027352226827794455,
+      "f1_best": 0.43097643097643096
+    },
+    {
+      "model": "CatBoost native (no missing ind.)",
+      "pr_auc": 0.4152206724181724,
+      "roc_auc": 0.8965651371308017,
+      "brier": 0.026836675622742664,
+      "f1_best": 0.4442467378410439
+    }
+  ],
+  "matched_completeness_slices": [
+    {
+      "completeness_stratum": "Complete (0 of 5 key fields blank)",
+      "n": 8269,
+      "damaged": 692,
+      "damage_rate": 0.08368605635506107,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.5346656394573552,
+      "lift": 6.388945336232472,
+      "roc_auc": 0.8795514414248781
+    },
+    {
+      "completeness_stratum": "Complete (0 of 5 key fields blank)",
+      "n": 8269,
+      "damaged": 692,
+      "damage_rate": 0.08368605635506107,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.3698271306833879,
+      "lift": 4.419220438758576,
+      "roc_auc": 0.8148122436244155
+    },
+    {
+      "completeness_stratum": "Complete (0 of 5 key fields blank)",
+      "n": 8269,
+      "damaged": 692,
+      "damage_rate": 0.08368605635506107,
+      "model": "Completeness-Only (LightGBM)",
+      "pr_auc": 0.16773031984335862,
+      "lift": 2.0042803681860297,
+      "roc_auc": 0.6566913026263693
+    },
+    {
+      "completeness_stratum": "Partial (1\u20132 of 5 blank)",
+      "n": 11124,
+      "damaged": 477,
+      "damage_rate": 0.04288025889967637,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.3766510065266289,
+      "lift": 8.783785737111574,
+      "roc_auc": 0.8452931791103053
+    },
+    {
+      "completeness_stratum": "Partial (1\u20132 of 5 blank)",
+      "n": 11124,
+      "damaged": 477,
+      "damage_rate": 0.04288025889967637,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.21772047323218474,
+      "lift": 5.077405753112837,
+      "roc_auc": 0.7629861582449874
+    },
+    {
+      "completeness_stratum": "Partial (1\u20132 of 5 blank)",
+      "n": 11124,
+      "damaged": 477,
+      "damage_rate": 0.04288025889967637,
+      "model": "Completeness-Only (LightGBM)",
+      "pr_auc": 0.10118090452456845,
+      "lift": 2.3596150564597473,
+      "roc_auc": 0.6354622191583972
+    },
+    {
+      "completeness_stratum": "Sparse (3\u20135 of 5 blank)",
+      "n": 22600,
+      "damaged": 376,
+      "damage_rate": 0.01663716814159292,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.22778385103718973,
+      "lift": 13.69126338680981,
+      "roc_auc": 0.9148708196429393
+    },
+    {
+      "completeness_stratum": "Sparse (3\u20135 of 5 blank)",
+      "n": 22600,
+      "damaged": 376,
+      "damage_rate": 0.01663716814159292,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.12315164502697175,
+      "lift": 7.402199940450962,
+      "roc_auc": 0.8687549543908828
+    },
+    {
+      "completeness_stratum": "Sparse (3\u20135 of 5 blank)",
+      "n": 22600,
+      "damaged": 376,
+      "damage_rate": 0.01663716814159292,
+      "model": "Completeness-Only (LightGBM)",
+      "pr_auc": 0.07615893902358781,
+      "lift": 4.5776383562050125,
+      "roc_auc": 0.8422970710215524
+    }
+  ],
+  "duplicate_audit": {
+    "dev_rows_2014_2024": 175634,
+    "exact_dup_extra_rows": 928,
+    "exact_dup_extra_pct": 0.5283714998234966,
+    "exact_dup_damage_rate": 0.0,
+    "exact_unique_damage_rate": 0.042521867649680536,
+    "near_dup_extra_rows": 1789,
+    "near_dup_extra_pct": 1.0185954883450814,
+    "near_dup_damage_rate": 0.0030084235860409147,
+    "near_unique_damage_rate": 0.042852997504497704,
+    "cross_split_near_dup_keys": 0,
+    "train_rows_removed_near_dup": 1301,
+    "val_rows_removed_near_dup": 488,
+    "sensitivity_refits": [
+      {
+        "model": "CatBoost native | Full train -> Full val",
+        "pr_auc": 0.4187154399686663,
+        "roc_auc": 0.8975356668740526,
+        "brier": 0.026748497043104322,
+        "recall_at_p20": 0.7262135922330097,
+        "recall_at_p30": 0.6051779935275081,
+        "recall_at_p50": 0.3864077669902913,
+        "f1_at_05": 0.32748538011695905,
+        "f1_best": 0.4572763684913218,
+        "best_f1_threshold": 0.2426841221744579,
+        "mean_pred_prob": 0.03750181311766751
+      },
+      {
+        "model": "CatBoost native | Full train -> Deduplicated val",
+        "pr_auc": 0.4192583134920077,
+        "roc_auc": 0.8968142061594937,
+        "brier": 0.027012926718855218,
+        "recall_at_p20": 0.7303953337653921,
+        "recall_at_p30": 0.6059624108878807,
+        "recall_at_p50": 0.3869086195722618,
+        "f1_at_05": 0.3278048780487805,
+        "f1_best": 0.4577347143334447,
+        "best_f1_threshold": 0.2426841221744579,
+        "mean_pred_prob": 0.03784973289165352
+      },
+      {
+        "model": "CatBoost native | Deduplicated train (near-dup dropped) -> Full val",
+        "pr_auc": 0.41970935378514296,
+        "roc_auc": 0.8979558475815206,
+        "brier": 0.026663486282674845,
+        "recall_at_p20": 0.7216828478964401,
+        "recall_at_p30": 0.6116504854368932,
+        "recall_at_p50": 0.4006472491909385,
+        "f1_at_05": 0.330078125,
+        "f1_best": 0.45900537634408606,
+        "best_f1_threshold": 0.24969432319205098,
+        "mean_pred_prob": 0.03798692747021709
+      },
+      {
+        "model": "CatBoost native | Deduplicated train (near-dup dropped) -> Deduplicated val",
+        "pr_auc": 0.42029374247981643,
+        "roc_auc": 0.8972531357803524,
+        "brier": 0.02692562961407984,
+        "recall_at_p20": 0.7226182760855476,
+        "recall_at_p30": 0.6124432922877512,
+        "recall_at_p50": 0.4018146467919637,
+        "f1_at_05": 0.3304007820136852,
+        "f1_best": 0.45946855028590644,
+        "best_f1_threshold": 0.24969432319205098,
+        "mean_pred_prob": 0.03833736070227641
+      }
+    ]
+  },
+  "temporal_cv": [
+    {
+      "eval_year": 2021,
+      "base_rate": 0.042644332203823285,
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.5050867362331131,
+      "roc_auc": 0.9174038598438192,
+      "brier": 0.02868701614369451,
+      "selected_iter": 311
+    },
+    {
+      "eval_year": 2021,
+      "base_rate": 0.042644332203823285,
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.4993277121657397,
+      "roc_auc": 0.9170804106428154,
+      "brier": 0.02891176348911188,
+      "selected_iter": 432
+    },
+    {
+      "eval_year": 2021,
+      "base_rate": 0.042644332203823285,
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.5068161975597086,
+      "roc_auc": 0.9204218846900845,
+      "brier": 0.028467804038211263,
+      "selected_iter": 766
+    },
+    {
+      "eval_year": 2021,
+      "base_rate": 0.042644332203823285,
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.4903382003552569,
+      "roc_auc": 0.9165681283840517,
+      "brier": 0.029158318568373132,
+      "selected_iter": 300
+    },
+    {
+      "eval_year": 2021,
+      "base_rate": 0.042644332203823285,
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.4223801957130069,
+      "roc_auc": 0.8995820641836154,
+      "brier": 0.031079240138539542,
+      "selected_iter": 200
+    },
+    {
+      "eval_year": 2022,
+      "base_rate": 0.04081751146722406,
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.4100411584864378,
+      "roc_auc": 0.9005336434306105,
+      "brier": 0.02987010396512175,
+      "selected_iter": 533
+    },
+    {
+      "eval_year": 2022,
+      "base_rate": 0.04081751146722406,
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.4117320581359608,
+      "roc_auc": 0.900646442606746,
+      "brier": 0.029843959371519176,
+      "selected_iter": 844
+    },
+    {
+      "eval_year": 2022,
+      "base_rate": 0.04081751146722406,
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.42396667966744905,
+      "roc_auc": 0.903806412504004,
+      "brier": 0.029369773307420962,
+      "selected_iter": 1118
+    },
+    {
+      "eval_year": 2022,
+      "base_rate": 0.04081751146722406,
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.4010886342243886,
+      "roc_auc": 0.8961882919621545,
+      "brier": 0.03032502439200998,
+      "selected_iter": 300
+    },
+    {
+      "eval_year": 2022,
+      "base_rate": 0.04081751146722406,
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.32668785570739106,
+      "roc_auc": 0.87797811351558,
+      "brier": 0.032106547866637476,
+      "selected_iter": 200
+    },
+    {
+      "eval_year": 2023,
+      "base_rate": 0.03674259797176782,
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.4207141870371278,
+      "roc_auc": 0.899160514169662,
+      "brier": 0.026689545797043385,
+      "selected_iter": 809
+    },
+    {
+      "eval_year": 2023,
+      "base_rate": 0.03674259797176782,
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.41959591522471656,
+      "roc_auc": 0.8978510005105538,
+      "brier": 0.026723312979900153,
+      "selected_iter": 940
+    },
+    {
+      "eval_year": 2023,
+      "base_rate": 0.03674259797176782,
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.42065615150722535,
+      "roc_auc": 0.8956819545620444,
+      "brier": 0.02671476745109986,
+      "selected_iter": 1279
+    },
+    {
+      "eval_year": 2023,
+      "base_rate": 0.03674259797176782,
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.39615138004609435,
+      "roc_auc": 0.889833554221049,
+      "brier": 0.02745850681670971,
+      "selected_iter": 300
+    },
+    {
+      "eval_year": 2023,
+      "base_rate": 0.03674259797176782,
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.3345563334927591,
+      "roc_auc": 0.867144330542923,
+      "brier": 0.028876906426977253,
+      "selected_iter": 200
+    },
+    {
+      "eval_year": 2024,
+      "base_rate": 0.03683504693786321,
+      "model": "XGBoost (tuned)",
+      "pr_auc": 0.40658267312393603,
+      "roc_auc": 0.9007987201012239,
+      "brier": 0.027090930261796924,
+      "selected_iter": 757
+    },
+    {
+      "eval_year": 2024,
+      "base_rate": 0.03683504693786321,
+      "model": "LightGBM (tuned)",
+      "pr_auc": 0.40690186829332187,
+      "roc_auc": 0.9012179800003424,
+      "brier": 0.02708035006172884,
+      "selected_iter": 1195
+    },
+    {
+      "eval_year": 2024,
+      "base_rate": 0.03683504693786321,
+      "model": "CatBoost native (tuned)",
+      "pr_auc": 0.4156164532715573,
+      "roc_auc": 0.9006034672711986,
+      "brier": 0.0268134172801219,
+      "selected_iter": 911
+    },
+    {
+      "eval_year": 2024,
+      "base_rate": 0.03683504693786321,
+      "model": "Random Forest (tuned)",
+      "pr_auc": 0.39212486927121704,
+      "roc_auc": 0.8949784790995827,
+      "brier": 0.02749597484168359,
+      "selected_iter": 300
+    },
+    {
+      "eval_year": 2024,
+      "base_rate": 0.03683504693786321,
+      "model": "Logistic Regression (tuned)",
+      "pr_auc": 0.332638407903099,
+      "roc_auc": 0.8747759366052672,
+      "brier": 0.028951769763820138,
+      "selected_iter": 200
+    }
+  ],
+  "frequency_encoding_collisions": {
+    "SPECIES": [
+      {
+        "cat_a": "Virginia opossum",
+        "n_a": 277,
+        "freq_a": 0.00207,
+        "damage_rate_a": 0.0,
+        "cat_b": "White-tailed deer",
+        "n_b": 270,
+        "freq_b": 0.00202,
+        "damage_rate_b": 0.7815,
+        "freq_rel_diff": 0.0253,
+        "damage_rate_gap": 0.7815
+      },
+      {
+        "cat_a": "Dark-eyed junco",
+        "n_a": 293,
+        "freq_a": 0.00219,
+        "damage_rate_a": 0.0034,
+        "cat_b": "White-tailed deer",
+        "n_b": 270,
+        "freq_b": 0.00202,
+        "damage_rate_b": 0.7815,
+        "freq_rel_diff": 0.0785,
+        "damage_rate_gap": 0.7781
+      },
+      {
+        "cat_a": "American pipit",
+        "n_a": 293,
+        "freq_a": 0.00219,
+        "damage_rate_a": 0.0034,
+        "cat_b": "White-tailed deer",
+        "n_b": 270,
+        "freq_b": 0.00202,
+        "damage_rate_b": 0.7815,
+        "freq_rel_diff": 0.0785,
+        "damage_rate_gap": 0.7781
+      },
+      {
+        "cat_a": "Burrowing owl",
+        "n_a": 275,
+        "freq_a": 0.00206,
+        "damage_rate_a": 0.0145,
+        "cat_b": "White-tailed deer",
+        "n_b": 270,
+        "freq_b": 0.00202,
+        "damage_rate_b": 0.7815,
+        "freq_rel_diff": 0.0182,
+        "damage_rate_gap": 0.7669
+      },
+      {
+        "cat_a": "White-tailed deer",
+        "n_a": 270,
+        "freq_a": 0.00202,
+        "damage_rate_a": 0.7815,
+        "cat_b": "American crow",
+        "n_b": 253,
+        "freq_b": 0.00189,
+        "damage_rate_b": 0.0632,
+        "freq_rel_diff": 0.063,
+        "damage_rate_gap": 0.7182
+      },
+      {
+        "cat_a": "Big brown bat",
+        "n_a": 217,
+        "freq_a": 0.00162,
+        "damage_rate_a": 0.0,
+        "cat_b": "Black vulture",
+        "n_b": 214,
+        "freq_b": 0.0016,
+        "damage_rate_b": 0.6215,
+        "freq_rel_diff": 0.0138,
+        "damage_rate_gap": 0.6215
+      },
+      {
+        "cat_a": "Ruby-crowned kinglet",
+        "n_a": 228,
+        "freq_a": 0.00171,
+        "damage_rate_a": 0.0,
+        "cat_b": "Black vulture",
+        "n_b": 214,
+        "freq_b": 0.0016,
+        "damage_rate_b": 0.6215,
+        "freq_rel_diff": 0.0614,
+        "damage_rate_gap": 0.6215
+      },
+      {
+        "cat_a": "Black vulture",
+        "n_a": 214,
+        "freq_a": 0.0016,
+        "damage_rate_a": 0.6215,
+        "cat_b": "Scissor-tailed flycatcher",
+        "n_b": 200,
+        "freq_b": 0.0015,
+        "damage_rate_b": 0.0,
+        "freq_rel_diff": 0.0654,
+        "damage_rate_gap": 0.6215
+      }
+    ],
+    "AIRCRAFT": [
+      {
+        "cat_a": "MD-11",
+        "n_a": 933,
+        "freq_a": 0.00698,
+        "damage_rate_a": 0.0311,
+        "cat_b": "PA-28",
+        "n_b": 926,
+        "freq_b": 0.00693,
+        "damage_rate_b": 0.2279,
+        "freq_rel_diff": 0.0075,
+        "damage_rate_gap": 0.1968
+      },
+      {
+        "cat_a": "EMB-190",
+        "n_a": 980,
+        "freq_a": 0.00733,
+        "damage_rate_a": 0.0408,
+        "cat_b": "PA-28",
+        "n_b": 926,
+        "freq_b": 0.00693,
+        "damage_rate_b": 0.2279,
+        "freq_rel_diff": 0.0551,
+        "damage_rate_gap": 0.187
+      },
+      {
+        "cat_a": "BE-90 KING",
+        "n_a": 214,
+        "freq_a": 0.0016,
+        "damage_rate_a": 0.215,
+        "cat_b": "B-767-200",
+        "n_b": 204,
+        "freq_b": 0.00153,
+        "damage_rate_b": 0.0343,
+        "freq_rel_diff": 0.0467,
+        "damage_rate_gap": 0.1806
+      },
+      {
+        "cat_a": "BE-200 KING",
+        "n_a": 267,
+        "freq_a": 0.002,
+        "damage_rate_a": 0.2172,
+        "cat_b": "DC-10-10",
+        "n_b": 265,
+        "freq_b": 0.00198,
+        "damage_rate_b": 0.0377,
+        "freq_rel_diff": 0.0075,
+        "damage_rate_gap": 0.1795
+      },
+      {
+        "cat_a": "BE-90 KING",
+        "n_a": 214,
+        "freq_a": 0.0016,
+        "damage_rate_a": 0.215,
+        "cat_b": "A-220",
+        "n_b": 211,
+        "freq_b": 0.00158,
+        "damage_rate_b": 0.0427,
+        "freq_rel_diff": 0.014,
+        "damage_rate_gap": 0.1723
+      },
+      {
+        "cat_a": "B-737",
+        "n_a": 340,
+        "freq_a": 0.00254,
+        "damage_rate_a": 0.0118,
+        "cat_b": "CITATIONJET",
+        "n_b": 327,
+        "freq_b": 0.00245,
+        "damage_rate_b": 0.1804,
+        "freq_rel_diff": 0.0382,
+        "damage_rate_gap": 0.1687
+      },
+      {
+        "cat_a": "C-130",
+        "n_a": 229,
+        "freq_a": 0.00171,
+        "damage_rate_a": 0.048,
+        "cat_b": "BE-90 KING",
+        "n_b": 214,
+        "freq_b": 0.0016,
+        "damage_rate_b": 0.215,
+        "freq_rel_diff": 0.0655,
+        "damage_rate_gap": 0.1669
+      },
+      {
+        "cat_a": "B-777-300",
+        "n_a": 215,
+        "freq_a": 0.00161,
+        "damage_rate_a": 0.0651,
+        "cat_b": "BE-90 KING",
+        "n_b": 214,
+        "freq_b": 0.0016,
+        "damage_rate_b": 0.215,
+        "freq_rel_diff": 0.0047,
+        "damage_rate_gap": 0.1498
+      }
+    ]
+  }
+}

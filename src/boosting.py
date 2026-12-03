@@ -39,17 +39,41 @@ FIGURES_DIR = ROOT / "reports" / "figures"
 SEED = 42
 
 
-def _prepare_catboost_native(scheme: str = "main"):
-    """Build train/validation frames for CatBoost native categorical handling."""
+def _prepare_catboost_native(scheme: str = "main", mode_impute: bool = False):
+    """Build train/validation frames for CatBoost native categorical handling.
+
+    When mode_impute=True (missing-value ablation), blanks in categorical columns
+    are replaced with each column's training mode and numeric NaNs with the
+    training median so explicit missingness tokens/NaNs are removed.
+    """
     splits = load_split_data(scheme)
     cat_cols = LOW_CARD + HIGH_CARD
     feature_cols = NUMERIC + cat_cols + BINARY
     prepared = {}
+    train_modes = {}
+    train_medians = {}
+
+    X_tr_raw, y_tr = splits["train"]
+    X_tr = add_features(X_tr_raw)[feature_cols].copy()
+    if mode_impute:
+        for col in NUMERIC:
+            med = float(pd.to_numeric(X_tr[col], errors="coerce").median())
+            train_medians[col] = med if not np.isnan(med) else 0.0
+        for col in cat_cols:
+            counts = X_tr[col].dropna().astype(str).value_counts()
+            train_modes[col] = str(counts.index[0]) if len(counts) else "(blank)"
+
     for name in ("train", "validation"):
         X_raw, y = splits[name]
         X = add_features(X_raw)[feature_cols].copy()
-        for col in cat_cols:
-            X[col] = X[col].astype(object).where(X[col].notna(), "(blank)").astype(str)
+        if mode_impute:
+            for col in NUMERIC:
+                X[col] = pd.to_numeric(X[col], errors="coerce").fillna(train_medians[col])
+            for col in cat_cols:
+                X[col] = X[col].astype(object).where(X[col].notna(), train_modes[col]).astype(str)
+        else:
+            for col in cat_cols:
+                X[col] = X[col].astype(object).where(X[col].notna(), "(blank)").astype(str)
         prepared[name] = (X, np.asarray(y, dtype=int))
     return prepared["train"], prepared["validation"], cat_cols
 
@@ -123,6 +147,7 @@ def fit_catboost(X_train, y_train, X_val, y_val, cat_features=None, balanced: bo
         auto_class_weights="Balanced" if balanced else None,
         early_stopping_rounds=50,
         random_seed=SEED,
+        allow_writing_files=False,
         verbose=False,
         thread_count=-1,
     )
@@ -196,6 +221,19 @@ def run_boosting(scheme: str = "main", balanced: bool = False, save: bool = True
 
     _, lgb_nomi_p, lgb_nomi_t = fit_lightgbm(X_tr_nomi, y_tr_nomi, X_va_nomi, y_va_nomi, balanced=balanced)
     rows.append(evaluate_predictions(y_va_nomi, lgb_nomi_p, "LightGBM (no missing ind.)", train_seconds=lgb_nomi_t))
+
+    _, cb_enc_nomi_p, cb_enc_nomi_t = fit_catboost(X_tr_nomi, y_tr_nomi, X_va_nomi, y_va_nomi, balanced=balanced)
+    rows.append(evaluate_predictions(y_va_nomi, cb_enc_nomi_p, "CatBoost (encoded, no missing ind.)", train_seconds=cb_enc_nomi_t))
+
+    (X_tr_nat_nomi, y_tr_nat_nomi), (X_va_nat_nomi, y_va_nat_nomi), cat_cols_nomi = _prepare_catboost_native(
+        scheme, mode_impute=True
+    )
+    _, cb_nat_nomi_p, cb_nat_nomi_t = fit_catboost(
+        X_tr_nat_nomi, y_tr_nat_nomi, X_va_nat_nomi, y_va_nat_nomi, cat_features=cat_cols_nomi, balanced=balanced
+    )
+    rows.append(
+        evaluate_predictions(y_va_nat_nomi, cb_nat_nomi_p, "CatBoost (native cat, no missing ind.)", train_seconds=cb_nat_nomi_t)
+    )
 
     boosting_df = pd.DataFrame(rows)
     all_df = pd.concat([baseline_df, boosting_df], ignore_index=True)

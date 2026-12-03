@@ -1,8 +1,12 @@
 """Exploratory data analysis. Saves tables to reports/eda_tables/ and figures to reports/figures/.
 
 Run from the repo root:
-    python -m src.eda
+    python -m src.eda                  # default: train years only (2014-2022) for test-set independence
+    python -m src.eda --scope train_val  # 2014-2024 (excludes 2025 test year)
+    python -m src.eda --scope all        # full dataset (for reproducing checkpoint tables only)
 """
+import argparse
+
 import matplotlib
 matplotlib.use("Agg")  # save figures to files, no pop-up windows
 import matplotlib.pyplot as plt
@@ -10,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from src.data_loading import ROOT, load_raw, make_target
+from src.splits import YEAR_SCHEMES
 
 REPORTS = ROOT / "reports"
 CATEGORICAL = ["PHASE_OF_FLIGHT", "SIZE", "TIME_OF_DAY", "SKY", "PRECIPITATION",
@@ -57,6 +62,15 @@ def suggest_cuts(by_year, train_share=0.70, val_share=0.15):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Exploratory data analysis (defaults to train-only 2014-2022).")
+    parser.add_argument(
+        "--scope",
+        default="train",
+        choices=["train", "train_val", "all"],
+        help="Which years to include. Defaults to 'train' (2014-2022) so 2025 test remains independent.",
+    )
+    args = parser.parse_args()
+
     tables, figs = REPORTS / "eda_tables", REPORTS / "figures"
     tables.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)
@@ -65,8 +79,16 @@ def main():
     df["target"] = make_target(df)
     for c in ["HEIGHT", "SPEED", "INCIDENT_YEAR", "INCIDENT_MONTH"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
+
+    train_lo, train_hi = YEAR_SCHEMES["main"]["train"]
+    _, val_hi = YEAR_SCHEMES["main"]["validation"]
+    if args.scope == "train":
+        df = df[df["INCIDENT_YEAR"].between(train_lo, train_hi)].copy()
+    elif args.scope == "train_val":
+        df = df[df["INCIDENT_YEAR"].between(train_lo, val_hi)].copy()
+
     base = df["target"].mean()
-    print(f"Rows: {len(df):,} | damaging: {int(df['target'].sum()):,} | overall damage rate: {base:.2%}")
+    print(f"Scope: {args.scope} | Rows: {len(df):,} | damaging: {int(df['target'].sum()):,} | overall damage rate: {base:.2%}")
 
     # ---- 1. Damage rate and reporting volume by year (drives the time-aware split) ----
     by_year = rate_table(df, "INCIDENT_YEAR").dropna(subset=["INCIDENT_YEAR"])
