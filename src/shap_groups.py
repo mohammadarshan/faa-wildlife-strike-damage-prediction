@@ -20,6 +20,7 @@ Two measures per group, both on the validation years (2023-2024); the test year 
 SHAP is also computed within slices (phase of flight, species size) to show whether the drivers differ.
 """
 import argparse
+import json
 import time
 
 import matplotlib
@@ -97,19 +98,27 @@ def group_permutation(model, X, y, repeats, seed):
     return base, pd.DataFrame(rows)
 
 
-def run(scheme="main", shap_sample=10000, repeats=5, save=True):
+def run(scheme="main", shap_sample=10000, repeats=5, save=True, source="common"):
     from catboost import Pool                               # imported here so the pure functions above need no CatBoost
     from src.boosting import _prepare_catboost_native
     from src.boosting_tuning import _make_catboost_model
     from src.explainability import _stratified_sample_indices, load_tuned_params
 
-    cfg = load_tuned_params()
-    balanced = bool(cfg.get("balanced", False))
     (X_tr, y_tr), (X_va, y_va), cat_cols = _prepare_catboost_native(scheme)
-    cb = cfg["models"]["catboost"]
-    print("Fitting the tuned CatBoost model on train (about 5 minutes) ...")
-    model = _make_catboost_model(cb["params"], balanced=balanced, iterations=int(cb["best_iteration"]) + 100, seed=SEED)
-    model.fit(X_tr, y_tr, cat_features=cat_cols, eval_set=(X_va, y_va), use_best_model=True)
+    if source == "common":      # the configuration chosen by src.common_tuning; no early stopping
+        from catboost import CatBoostClassifier
+        cfg = json.loads((RESULTS_DIR / "common_tuning_best_params.json").read_text())["cb"]["best_config"]
+        print("Fitting CatBoost with the common-protocol configuration, no early stopping (about 5 minutes) ...")
+        model = CatBoostClassifier(eval_metric="Logloss", random_seed=SEED, allow_writing_files=False, verbose=False,
+                                   thread_count=-1, **cfg)
+        model.fit(X_tr, y_tr, cat_features=cat_cols)
+    else:                       # the earlier configuration tuned and early-stopped on validation
+        cfg = load_tuned_params()
+        balanced = bool(cfg.get("balanced", False))
+        cb = cfg["models"]["catboost"]
+        print("Fitting the earlier tuned CatBoost model on train (about 5 minutes) ...")
+        model = _make_catboost_model(cb["params"], balanced=balanced, iterations=int(cb["best_iteration"]) + 100, seed=SEED)
+        model.fit(X_tr, y_tr, cat_features=cat_cols, eval_set=(X_va, y_va), use_best_model=True)
 
     idx = _stratified_sample_indices(y_va, shap_sample, SEED)
     X_sub, y_sub = X_va.iloc[idx], y_va[idx]
@@ -128,9 +137,10 @@ def run(scheme="main", shap_sample=10000, repeats=5, save=True):
     if save:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-        overall.to_csv(RESULTS_DIR / "shap_groups_overall.csv", index=False)
-        sliced.to_csv(RESULTS_DIR / "shap_groups_by_slice.csv", index=False)
-        plot(overall, sliced, base_ap, FIGURES_DIR / "val_shap_groups.png")
+        tag = "_common" if source == "common" else ""
+        overall.to_csv(RESULTS_DIR / f"shap_groups_overall{tag}.csv", index=False)
+        sliced.to_csv(RESULTS_DIR / f"shap_groups_by_slice{tag}.csv", index=False)
+        plot(overall, sliced, base_ap, FIGURES_DIR / f"val_shap_groups{tag}.png")
     return overall, sliced, base_ap
 
 
@@ -171,10 +181,12 @@ def main():
     parser.add_argument("--shap-sample", type=int, default=10000)
     parser.add_argument("--perm-repeats", type=int, default=5)
     parser.add_argument("--quick", action="store_true", help="2,000-strike sample and 2 repeats.")
+    parser.add_argument("--source", default="common", choices=["common", "earlier"],
+                        help="common: configuration from src.common_tuning (default); earlier: the validation-tuned one.")
     args = parser.parse_args()
     t0 = time.perf_counter()
     overall, sliced, base_ap = run(args.scheme, 2000 if args.quick else args.shap_sample,
-                                   2 if args.quick else args.perm_repeats)
+                                   2 if args.quick else args.perm_repeats, source=args.source)
     print(f"\n=== Groups of factors, validation (baseline PR-AUC {base_ap:.4f}) ===")
     print(overall.round(4).to_string(index=False))
     print("\n=== Share of mean |SHAP| (%) within slices ===")

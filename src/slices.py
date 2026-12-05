@@ -44,8 +44,8 @@ def make_slices(df):
     }
 
 
-def run(split="validation", boot=200, save=True):
-    path = RESULTS_DIR / f"predictions_{split}.csv"
+def run(split="validation", boot=200, save=True, tag=""):
+    path = RESULTS_DIR / f"predictions_{split}{tag}.csv"
     if not path.exists():
         raise FileNotFoundError(f"Missing {path}. Run `python -m src.final_predictions` first.")
     df = pd.read_csv(path)
@@ -85,7 +85,7 @@ def run(split="validation", boot=200, save=True):
     if save:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-        table.to_csv(RESULTS_DIR / f"slices_{split}.csv", index=False)
+        table.to_csv(RESULTS_DIR / f"slices_{split}{tag}.csv", index=False)
     return table
 
 
@@ -111,14 +111,15 @@ def plot_slices(table, model_key, split, path):
 
 def main():
     parser = argparse.ArgumentParser(description="Slice analysis of the final models.")
-    parser.add_argument("--split", default="validation", choices=["validation", "test"])
+    parser.add_argument("--split", default="validation", choices=["validation", "test", "forward2026"])
     parser.add_argument("--boot", type=int, default=200)
     parser.add_argument("--model", default="cb", help="Model shown in the detail table and figure.")
     parser.add_argument("--quick", action="store_true", help="20 resamples.")
+    parser.add_argument("--tag", default="", help="Suffix of the predictions files to use and of the output files, e.g. _common for the common tuning protocol.")
     args = parser.parse_args()
     if args.split == "test":
         print("NOTE: this scores the 2025 test year. It should be run once, after every modeling decision is final.\n")
-    table = run(args.split, 20 if args.quick else args.boot)
+    table = run(args.split, 20 if args.quick else args.boot, tag=args.tag)
     key = args.model if args.model in set(table.model_key) else table.model_key.iloc[0]
 
     print(f"\n=== {NAMES.get(key, key)} by slice ({args.split}); lift = PR-AUC / the slice's damage rate ===")
@@ -130,7 +131,7 @@ def main():
     print(piv.round(3).to_string())
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    plot_slices(table, key, args.split, FIGURES_DIR / f"slices_pr_auc_{args.split}.png")
+    plot_slices(table, key, args.split, FIGURES_DIR / f"slices_pr_auc_{args.split}{args.tag}.png")
     print(f"\nSaved results to {RESULTS_DIR} and figures to {FIGURES_DIR}")
 
 
