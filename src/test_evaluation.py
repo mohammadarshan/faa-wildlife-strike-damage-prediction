@@ -76,14 +76,15 @@ def policy_stats(y, alert, r):
                 alert_rate=(tp + fp) / n, tp=tp, fp=fp, fn=fn)
 
 
-def run(boot=1000, save=True):
-    vpath, tpath = RESULTS_DIR / "predictions_validation_calibrated.csv", RESULTS_DIR / "predictions_test.csv"
-    for path, hint in [(vpath, "python -m src.calibration"), (tpath, "python -m src.final_predictions --include-test"),
-                       (RESULTS_DIR / "calibrators.joblib", "python -m src.calibration")]:
+def run(boot=1000, save=True, tag="", eval_split="test"):
+    prefix = "test" if eval_split == "test" else eval_split
+    vpath, tpath = RESULTS_DIR / f"predictions_validation_calibrated{tag}.csv", RESULTS_DIR / f"predictions_{eval_split}{tag}.csv"
+    for path, hint in [(vpath, "python -m src.calibration"), (tpath, "python -m src.common_tuning --final-only --include-test --include-forward"),
+                       (RESULTS_DIR / f"calibrators{tag}.joblib", "python -m src.calibration")]:
         if not path.exists():
             raise FileNotFoundError(f"Missing {path}. Run `{hint}` first.")
     val, test = pd.read_csv(vpath), pd.read_csv(tpath)
-    fitted = load_calibrators(RESULTS_DIR / "calibrators.joblib")
+    fitted = load_calibrators(RESULTS_DIR / f"calibrators{tag}.joblib")
     models = [m for m in fitted if f"prob_{m}" in test.columns and f"cal_{m}" in val.columns]
     yv, yt = val["y"].to_numpy(dtype=int), test["y"].to_numpy(dtype=int)
     print(f"validation {len(yv):,} strikes ({yv.mean():.4f} damaging) | test {len(yt):,} strikes ({yt.mean():.4f} damaging)")
@@ -94,8 +95,8 @@ def run(boot=1000, save=True):
         raw_v, raw_t = val[f"prob_{m}"].to_numpy(float), test[f"prob_{m}"].to_numpy(float)
         cal_val[m] = val[f"cal_{m}"].to_numpy(float)                 # leave-one-year-out calibrated validation
         cal_test[m] = fitted[m]["calibrator"].transform(raw_t)        # calibrator fitted on validation only
-        for split, version, y, p in [("validation", "raw", yv, raw_v), ("test", "raw", yt, raw_t),
-                                     ("test", f"calibrated ({fitted[m]['method']})", yt, cal_test[m])]:
+        for split, version, y, p in [("validation", "raw", yv, raw_v), (eval_split, "raw", yt, raw_t),
+                                     (eval_split, f"calibrated ({fitted[m]['method']})", yt, cal_test[m])]:
             metric_rows.append(dict(model=NAMES.get(m, m), split=split, version=version, roc_auc=float(roc_auc_score(y, p)), **metrics(y, p)))
     metric_df = pd.DataFrame(metric_rows)
 
@@ -130,9 +131,9 @@ def run(boot=1000, save=True):
     if save:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-        metric_df.to_csv(RESULTS_DIR / "test_metrics.csv", index=False)
-        table.drop(columns="model_key").to_csv(RESULTS_DIR / "test_thresholds.csv", index=False)
-        plot(table, FIGURES_DIR / "test_cost_savings.png")
+        metric_df.to_csv(RESULTS_DIR / f"{prefix}_metrics{tag}.csv", index=False)
+        table.drop(columns="model_key").to_csv(RESULTS_DIR / f"{prefix}_thresholds{tag}.csv", index=False)
+        plot(table, FIGURES_DIR / f"{prefix}_cost_savings{tag}.png")
     return metric_df, table
 
 
@@ -167,9 +168,13 @@ def main():
     parser = argparse.ArgumentParser(description="Final evaluation on the 2025 test year.")
     parser.add_argument("--boot", type=int, default=1000)
     parser.add_argument("--quick", action="store_true", help="100 resamples.")
+    parser.add_argument("--split", default="test", choices=["test", "forward2026"],
+                        help="test: the 2025 test year. forward2026: the partial year 2026, a forward check.")
+    parser.add_argument("--tag", default="", help="Suffix of the predictions files to use and of the output files, e.g. _common for the common tuning protocol.")
     args = parser.parse_args()
-    print("NOTE: this scores the 2025 test year. It should be run once, after every modeling decision is final.\n")
-    metric_df, table = run(100 if args.quick else args.boot)
+    if args.split == "test":
+        print("NOTE: this scores the 2025 test year. It should be run once, after every modeling decision is final.\n")
+    metric_df, table = run(100 if args.quick else args.boot, tag=args.tag, eval_split=args.split)
 
     print("\n=== Scores: validation (2023-2024) against test (2025) ===")
     cols = ["model", "split", "version", "pr_auc", "roc_auc", "brier", "ece", "mean_pred_over_observed", "cal_slope"]

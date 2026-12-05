@@ -125,8 +125,8 @@ def cross_fit(method, p, y, years):
     return out
 
 
-def run_calibration(save=True):
-    path = RESULTS_DIR / "predictions_validation.csv"
+def run_calibration(save=True, tag=""):
+    path = RESULTS_DIR / f"predictions_validation{tag}.csv"
     if not path.exists():
         raise FileNotFoundError(f"Missing {path}. Run `python -m src.final_predictions` first.")
     df = pd.read_csv(path)
@@ -156,9 +156,9 @@ def run_calibration(save=True):
     if save:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-        table.to_csv(RESULTS_DIR / "calibration_val.csv", index=False)
-        calibrated.to_csv(RESULTS_DIR / "predictions_validation_calibrated.csv", index=False)
-        joblib.dump(fitted, RESULTS_DIR / "calibrators.joblib")
+        table.to_csv(RESULTS_DIR / f"calibration_val{tag}.csv", index=False)
+        calibrated.to_csv(RESULTS_DIR / f"predictions_validation_calibrated{tag}.csv", index=False)
+        joblib.dump(fitted, RESULTS_DIR / f"calibrators{tag}.joblib")
         n = len(models)
         ncols = 3
         nrows = int(np.ceil(n / ncols))
@@ -181,13 +181,17 @@ def run_calibration(save=True):
             ax.axis("off")
         fig.suptitle("Validation calibration before and after recalibration (2023-2024, equal-count bins)", fontsize=12)
         fig.tight_layout()
-        fig.savefig(FIGURES_DIR / "val_calibration_before_after.png", dpi=150)
+        fig.savefig(FIGURES_DIR / f"val_calibration_before_after{tag}.png", dpi=150)
         plt.close(fig)
     return table
 
 
 def main():
-    table = run_calibration(save=True)
+    import argparse
+    parser = argparse.ArgumentParser(description="Recalibrate the validation probabilities.")
+    parser.add_argument("--tag", default="", help="Suffix of the predictions files to use and of the output files, e.g. _common for the common tuning protocol.")
+    args = parser.parse_args()
+    table = run_calibration(save=True, tag=args.tag)
     cols = ["model", "method", "chosen", "brier", "log_loss", "ece", "mean_pred_over_observed", "cal_slope", "cal_intercept", "pr_auc"]
     print("\n=== Calibration on validation (calibrators scored leave-one-year-out) ===")
     print(table[cols].round(4).to_string(index=False))

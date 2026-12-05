@@ -1,0 +1,78 @@
+{
+  "lr": {
+    "best_config": {
+      "C": 0.034815690472308085,
+      "l1_ratio": 0.053669952487389816
+    },
+    "inner_cv_pr_auc": 0.3900120057799414,
+    "n_configs": 12
+  },
+  "rf": {
+    "best_config": {
+      "min_samples_leaf": 5,
+      "max_features": 0.1,
+      "n_estimators": 300
+    },
+    "inner_cv_pr_auc": 0.44713097013800396,
+    "n_configs": 12
+  },
+  "xgb": {
+    "best_config": {
+      "n_estimators": 400,
+      "max_depth": 7,
+      "learning_rate": 0.014075395450402838,
+      "subsample": 0.9213203539094655,
+      "colsample_bytree": 0.750592330941629,
+      "min_child_weight": 3.4022620151906753,
+      "reg_alpha": 0.022894929220968304,
+      "reg_lambda": 0.00011926916622115736,
+      "gamma": 0.3809025391001808
+    },
+    "inner_cv_pr_auc": 0.4590411965576485,
+    "n_configs": 12
+  },
+  "lgb": {
+    "best_config": {
+      "n_estimators": 700,
+      "num_leaves": 97,
+      "max_depth": 6,
+      "learning_rate": 0.012203358772233212,
+      "subsample": 0.6420236646133586,
+      "colsample_bytree": 0.6950473304892645,
+      "min_child_samples": 80,
+      "reg_alpha": 0.00019169943381926004,
+      "reg_lambda": 5.778244214166014e-05
+    },
+    "inner_cv_pr_auc": 0.4616631076502157,
+    "n_configs": 12
+  },
+  "cb": {
+    "best_config": {
+      "iterations": 800,
+      "depth": 7,
+      "learning_rate": 0.07159107780113168,
+      "l2_leaf_reg": 6.633431562278497,
+      "random_strength": 3.054344225834739,
+      "bagging_temperature": 1.3010685385259442,
+      "border_count": 64
+    },
+    "inner_cv_pr_auc": 0.46692225014313904,
+    "n_configs": 12
+  },
+  "nn": {
+    "best_config": {
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.2,
+      "emb_dropout": 0.1,
+      "lr": 0.000669988738335861,
+      "wd": 1e-06,
+      "batch": 1024,
+      "epochs": 10
+    },
+    "inner_cv_pr_auc": 0.4367715509023914,
+    "n_configs": 12
+  }
+}
