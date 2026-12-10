@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 
+from src.baselines import OneFeatureRateBaseline
 from src.classical_tuning import fit_lr, fit_rf
 from src.data_loading import ROOT, load_raw, make_target, split_features
 from src.evaluation import evaluate_predictions, sanitize_feature_names
@@ -249,26 +250,31 @@ def save_predictions(path, meta, probs):
     frame.to_csv(path)
 
 
-def run(models=FAMILIES, n_configs=12, quick=False, include_test=False, include_forward=False, final_only=False, drop_wildlife=False):
+def run(models=FAMILIES, n_configs=12, quick=False, include_test=False, include_forward=False, final_only=False, drop_wildlife=False, reuse_full_params=False):
     suffix = "_quick" if quick else ""
     psuf = "_preimpact" if drop_wildlife else ""
-    if drop_wildlife and not final_only:
-        raise SystemExit("--drop-wildlife reuses the configurations tuned on the full feature set, so it needs --final-only.")
+    if reuse_full_params and not (drop_wildlife and final_only):
+        raise SystemExit("--reuse-full-params only applies with --drop-wildlife --final-only.")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     runner = Runner(include_test, include_forward, drop_wildlife)
     print(f"Protocol: folds A {FOLDS['A']} and B {FOLDS['B']}; {n_configs} random configurations per family; "
-          f"no early stopping; validation {FINAL['validation']} is not used in tuning.")
-    trials_path, params_path = RESULTS_DIR / f"common_tuning_trials{suffix}.csv", RESULTS_DIR / f"common_tuning_best_params{suffix}.json"
+          f"no early stopping; validation {FINAL['validation']} is not used in tuning (drop_wildlife={drop_wildlife}).")
+    trials_path = RESULTS_DIR / f"common_tuning_trials{psuf}{suffix}.csv"
+    params_path = RESULTS_DIR / (
+        f"common_tuning_best_params{suffix}.json"
+        if reuse_full_params
+        else f"common_tuning_best_params{psuf}{suffix}.json"
+    )
     trials = pd.read_csv(trials_path) if trials_path.exists() else pd.DataFrame()
     params = json.loads(params_path.read_text()) if params_path.exists() else {}
     val_rows, preds = [], {s: {} for s in runner.final_sets}
     for family in models:
-        print(f"\n=== {NAMES[family]} ===")
+        print(f"\n=== {NAMES[family]} ===", flush=True)
         if final_only:
             if family not in params:
                 raise SystemExit(f"No saved configuration for {family} in {params_path.name}. Run the search first.")
             best_cfg, best_cv, rows = params[family]["best_config"], params[family]["inner_cv_pr_auc"], None
-            print(f"  using the saved best configuration (no search): {best_cfg}")
+            print(f"  using the saved best configuration (no search): {best_cfg}", flush=True)
         else:
             rows, best_cfg, best_cv = search(runner, family, n_configs, quick)
         d = runner.data(KIND[family], "final")
@@ -279,7 +285,7 @@ def run(models=FAMILIES, n_configs=12, quick=False, include_test=False, include_
             preds[s][family] = p
         val_rows.append(evaluate_predictions(d["yev"][0], probs[0], NAMES[family], train_seconds=secs))
         val_rows[-1]["inner_cv_pr_auc"] = best_cv
-        print(f"  best config {best_cfg}\n  inner-CV PR-AUC {best_cv:.4f} -> validation PR-AUC {val_rows[-1]['pr_auc']:.4f}")
+        print(f"  best config {best_cfg}\n  inner-CV PR-AUC {best_cv:.4f} -> validation PR-AUC {val_rows[-1]['pr_auc']:.4f}", flush=True)
         if rows is not None:                                        # a search was run: record it (saved after every family)
             if len(trials):
                 trials = trials[trials["family"] != family]
@@ -290,7 +296,21 @@ def run(models=FAMILIES, n_configs=12, quick=False, include_test=False, include_
         for s in runner.final_sets:
             name = {"validation": "validation", "test": "test", "forward2026": "forward2026"}[s]
             save_predictions(RESULTS_DIR / f"predictions_{name}_common{psuf}{suffix}.csv", meta_frame(runner, FINAL[s]), {family: preds[s][family]})
-    val_df = pd.DataFrame(val_rows)
+
+    # Also score the deterministic Species-size baseline on the exact same train -> eval splits (Reviewer Comment 5)
+    if not drop_wildlife:
+        tr_mask, ev_masks = runner.context("final")
+        t0 = time.perf_counter()
+        size_rule = OneFeatureRateBaseline(column="SIZE").fit(runner.X.loc[tr_mask], runner.y[tr_mask])
+        size_secs = time.perf_counter() - t0
+        size_probs = [size_rule.predict_proba(runner.X.loc[m]) for m in ev_masks]
+        val_rows.append(evaluate_predictions(runner.y[ev_masks[0]], size_probs[0], "Species-size rule (baseline)", train_seconds=size_secs))
+        val_rows[-1]["inner_cv_pr_auc"] = np.nan
+        for s, p in zip(runner.final_sets, size_probs):
+            name = {"validation": "validation", "test": "test", "forward2026": "forward2026"}[s]
+            save_predictions(RESULTS_DIR / f"predictions_{name}_common{psuf}{suffix}.csv", meta_frame(runner, FINAL[s]), {"size": p})
+
+    val_df = pd.DataFrame(rows_to_df := val_rows)
     old = RESULTS_DIR / f"common_tuning_val{psuf}{suffix}.csv"
     if old.exists():
         prev = pd.read_csv(old)
@@ -307,11 +327,13 @@ def main():
     parser.add_argument("--include-test", action="store_true", help="Also predict 2025 with the final models (disclose it).")
     parser.add_argument("--include-forward", action="store_true", help="Also predict the partial year 2026.")
     parser.add_argument("--drop-wildlife", action="store_true",
-                        help="Pre-impact feature set (no SPECIES, SIZE, species_unknown); needs --final-only.")
+                        help="Pre-impact feature set (no SPECIES, SIZE, species_unknown); supports independent tuning or --final-only.")
+    parser.add_argument("--reuse-full-params", action="store_true",
+                        help="With --drop-wildlife --final-only, reuse full-feature best params instead of pre-impact tuned params.")
     parser.add_argument("--final-only", action="store_true",
                         help="Skip the search: refit the saved best configurations and predict (use with --include-test later).")
     args = parser.parse_args()
-    val_df, params = run(args.models, 2 if args.quick else args.n_configs, args.quick, args.include_test, args.include_forward, args.final_only, args.drop_wildlife)
+    val_df, params = run(args.models, 2 if args.quick else args.n_configs, args.quick, args.include_test, args.include_forward, args.final_only, args.drop_wildlife, args.reuse_full_params)
     print("\n=== Validation 2023-2024 (never used in tuning), best configuration per family ===")
     cols = ["model", "inner_cv_pr_auc", "pr_auc", "roc_auc", "brier", "recall_at_p20", "recall_at_p50", "f1_best", "train_seconds"]
     print(val_df[cols].round(4).sort_values("pr_auc", ascending=False).to_string(index=False))

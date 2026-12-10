@@ -13,6 +13,8 @@ Brier score is then refitted on all validation years and saved for the final tes
 shift before platt before isotonic, when the Brier scores differ by less than 0.00005).
 Test (2025) is never touched here.
 """
+import json
+from pathlib import Path
 import warnings
 
 import joblib
@@ -34,8 +36,10 @@ RESULTS_DIR = ROOT / "reports" / "results"
 FIGURES_DIR = ROOT / "reports" / "figures"
 EPS = 1e-6
 NAMES = {"lr": "Logistic regression", "rf": "Random forest", "xgb": "XGBoost", "lgb": "LightGBM",
-         "cb": "CatBoost (native)", "nn": "Neural network"}
+         "cb": "CatBoost (native)", "nn": "Neural network", "size": "Species-size rule (baseline)"}
 METHODS = ["shift", "platt", "isotonic"]
+PROB_BANDS = [(0.0, 0.05), (0.05, 0.09), (0.09, 0.17), (0.17, 0.25), (0.25, 0.50), (0.50, 1.01)]
+KEY_BAYES_THRESHOLDS = [(10, 1.0 / 11.0), (5, 1.0 / 6.0), (3, 1.0 / 4.0)]
 
 
 def logit(p):
@@ -96,6 +100,126 @@ def ece(y, p, n_bins=10):
     return float(total)
 
 
+def tail_ece(y, p, min_p: float, n_bins: int = 5):
+    """Equal-count ECE restricted to the actionable upper-risk tail p >= min_p."""
+    y, p = np.asarray(y, dtype=float), np.asarray(p, dtype=float)
+    mask = p >= min_p
+    if mask.sum() < 20:
+        return float("nan")
+    ym, pm = y[mask], p[mask]
+    order = np.argsort(pm)
+    total = 0.0
+    for idx in np.array_split(order, min(n_bins, len(order))):
+        if len(idx):
+            total += len(idx) / len(ym) * abs(ym[idx].mean() - pm[idx].mean())
+    return float(total)
+
+
+def _wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return 0.0, 0.0
+    phat = k / n
+    denom = 1.0 + z * z / n
+    center = (phat + z * z / (2.0 * n)) / denom
+    half = (z / denom) * np.sqrt((phat * (1.0 - phat) + z * z / (4.0 * n)) / n)
+    return float(max(0.0, center - half)), float(min(1.0, center + half))
+
+
+def threshold_band_calibration(y, p, bands=PROB_BANDS) -> list[dict]:
+    """Observed vs. mean predicted probability across clinically/operationally meaningful risk bands."""
+    y, p = np.asarray(y, dtype=int), np.asarray(p, dtype=float)
+    out = []
+    for lo, hi in bands:
+        mask = (p >= lo) & (p < hi)
+        n = int(mask.sum())
+        k = int(y[mask].sum()) if n else 0
+        obs = float(k / n) if n else float("nan")
+        pred = float(p[mask].mean()) if n else float("nan")
+        ci_lo, ci_hi = _wilson_ci(k, n)
+        out.append({
+            "band": f"[{lo:.2f}, {min(hi, 1.0):.2f}{']' if hi > 1.0 else ')'}",
+            "n": n,
+            "damaged": k,
+            "mean_pred": round(pred, 4) if n else None,
+            "obs_rate": round(obs, 4) if n else None,
+            "ci_lo": round(ci_lo, 4) if n else None,
+            "ci_hi": round(ci_hi, 4) if n else None,
+            "obs_minus_pred": round(obs - pred, 4) if n else None,
+            "obs_over_pred": round(obs / pred, 3) if (n and pred > 0) else None,
+        })
+    return out
+
+
+def plot_threshold_region_calibration(y, model_probs: dict[str, tuple[np.ndarray, np.ndarray, str]], path: Path, title_prefix: str = "Validation"):
+    """Plot uniform-bin [0, 1] reliability diagram + zoomed [0.05, 0.35] operating threshold region with 95% Wilson CIs."""
+    y = np.asarray(y, dtype=int)
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.4))
+    palette = {
+        "CatBoost (native)": "#1f77b4",
+        "XGBoost": "#ff7f0e",
+        "LightGBM": "#2ca02c",
+        "Random forest": "#9467bd",
+        "Neural network": "#8c564b",
+        "Logistic regression": "#7f7f7f",
+        "Species-size rule (baseline)": "#bcbd22",
+    }
+
+    # Left panel: uniform bins across [0, 1] (raw vs calibrated for CatBoost + calibrated others)
+    axes[0].plot([0, 1], [0, 1], color="gray", linestyle="--", linewidth=1.2, label="Perfect calibration")
+    for name, (raw_p, cal_p, method) in model_probs.items():
+        if "baseline" in name.lower():
+            continue
+        frac, mean = calibration_curve(y, cal_p, n_bins=10, strategy="uniform")
+        lw = 2.2 if "CatBoost" in name else 1.4
+        axes[0].plot(mean, frac, marker="o", linewidth=lw, color=palette.get(name), label=f"{name} ({method})")
+    axes[0].set_xlim(0.0, 1.0)
+    axes[0].set_ylim(0.0, 1.0)
+    axes[0].set_xlabel("Mean predicted damage probability")
+    axes[0].set_ylabel("Observed damage rate")
+    axes[0].set_title(f"{title_prefix}: Uniform-Bin Reliability Across [0, 1]", fontsize=10.5)
+    axes[0].grid(alpha=0.3)
+    axes[0].legend(loc="upper left", fontsize=8)
+
+    # Right panel: zoomed threshold region [0.04, 0.38] for CatBoost raw vs calibrated + XGBoost/LightGBM with Wilson CIs
+    axes[1].plot([0, 0.40], [0, 0.40], color="gray", linestyle="--", linewidth=1.2, label="Perfect calibration")
+    zoom_edges = [0.04, 0.07, 0.10, 0.14, 0.18, 0.23, 0.30, 0.40]
+    for name, (raw_p, cal_p, method) in model_probs.items():
+        if name not in ("CatBoost (native)", "XGBoost", "LightGBM"):
+            continue
+        series_list = [(raw_p, f"{name} raw", "--", 0.55), (cal_p, f"{name} cal ({method})", "-", 1.0)] if "CatBoost" in name else [(cal_p, f"{name} cal ({method})", "-", 0.85)]
+        for arr, lbl, ls, alpha in series_list:
+            xs, ys, lo_err, hi_err = [], [], [], []
+            for lo, hi in zip(zoom_edges[:-1], zoom_edges[1:]):
+                m = (arr >= lo) & (arr < hi)
+                n = int(m.sum())
+                if n >= 20:
+                    k = int(y[m].sum())
+                    obs = k / n
+                    c_lo, c_hi = _wilson_ci(k, n)
+                    xs.append(float(arr[m].mean()))
+                    ys.append(obs)
+                    lo_err.append(max(0.0, obs - c_lo))
+                    hi_err.append(max(0.0, c_hi - obs))
+            if xs:
+                axes[1].errorbar(xs, ys, yerr=[lo_err, hi_err], fmt="o", linestyle=ls, linewidth=1.8 if "CatBoost" in name else 1.3,
+                                 capsize=3, alpha=alpha, color=palette.get(name), label=lbl)
+    for r, tau in KEY_BAYES_THRESHOLDS:
+        axes[1].axvline(tau, color="black", linestyle=":", linewidth=1.1, alpha=0.65)
+        axes[1].text(tau + 0.004, 0.375, f"{r}:1\n({tau:.2f})", fontsize=7.5, va="top")
+    axes[1].set_xlim(0.03, 0.40)
+    axes[1].set_ylim(0.0, 0.40)
+    axes[1].set_xlabel("Mean predicted damage probability")
+    axes[1].set_ylabel("Observed damage rate (95% Wilson CI)")
+    axes[1].set_title(f"{title_prefix}: Calibration Around 3:1–10:1 Decision Thresholds", fontsize=10.5)
+    axes[1].grid(alpha=0.3)
+    axes[1].legend(loc="upper left", fontsize=7.8)
+
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def slope_intercept(y, p):
     lr = LogisticRegression(C=1e6, max_iter=1000).fit(logit(p).reshape(-1, 1), np.asarray(y, dtype=int))
     return float(lr.coef_[0, 0]), float(lr.intercept_[0])
@@ -109,6 +233,8 @@ def metrics(y, p):
         "brier": float(brier_score_loss(y, p)),
         "log_loss": float(log_loss(y, p)),
         "ece": ece(y, p),
+        "tail_ece_05": tail_ece(y, p, 0.05),
+        "tail_ece_09": tail_ece(y, p, 0.09),
         "mean_pred_over_observed": float(p.mean() / y.mean()),
         "cal_slope": slope,
         "cal_intercept": intercept,
@@ -183,6 +309,32 @@ def run_calibration(save=True, tag=""):
         fig.tight_layout()
         fig.savefig(FIGURES_DIR / f"val_calibration_before_after{tag}.png", dpi=150)
         plt.close(fig)
+
+        # Threshold-region reliability plot & band-by-band JSON (Reviewer Comment 8)
+        model_probs = {
+            NAMES.get(m, m): (df[f"prob_{m}"].to_numpy(dtype=float), calibrated[f"cal_{m}"].to_numpy(dtype=float), fitted[m]["method"])
+            for m in models
+        }
+        plot_threshold_region_calibration(
+            y, model_probs, FIGURES_DIR / f"val_calibration_threshold_region{tag}.png", title_prefix="Validation (2023–2024)"
+        )
+        band_payload = {
+            "split": "validation",
+            "tag": tag,
+            "n": int(len(y)),
+            "damage_rate": float(y.mean()),
+            "models": {
+                NAMES.get(m, m): {
+                    "chosen_method": fitted[m]["method"],
+                    "raw_metrics": metrics(y, df[f"prob_{m}"].to_numpy(dtype=float)),
+                    "cal_metrics": metrics(y, calibrated[f"cal_{m}"].to_numpy(dtype=float)),
+                    "raw_bands": threshold_band_calibration(y, df[f"prob_{m}"].to_numpy(dtype=float)),
+                    "cal_bands": threshold_band_calibration(y, calibrated[f"cal_{m}"].to_numpy(dtype=float)),
+                }
+                for m in models
+            },
+        }
+        (RESULTS_DIR / f"calibration_threshold_bands_val{tag}.json").write_text(json.dumps(band_payload, indent=2) + "\n")
     return table
 
 
