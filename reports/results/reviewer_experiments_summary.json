@@ -1,0 +1,312 @@
+{
+  "quick": false,
+  "encoding_ablation": [
+    {
+      "algorithm": "XGBoost",
+      "encoding": "OHE + frequency",
+      "inner_cv_pr_auc": 0.4591868632214833,
+      "pr_auc": 0.40501302268316103,
+      "roc_auc": 0.8943377137228095,
+      "brier": 0.02714331546166964,
+      "recall_at_p30": 0.5779935275080906,
+      "recall_at_p50": 0.3831715210355987,
+      "f1_best": 0.4372294372294373
+    },
+    {
+      "algorithm": "XGBoost",
+      "encoding": "Native categorical",
+      "inner_cv_pr_auc": 0.39342365861298834,
+      "pr_auc": 0.3679473938264993,
+      "roc_auc": 0.8829177051969399,
+      "brier": 0.028187730881921703,
+      "recall_at_p30": 0.5436893203883495,
+      "recall_at_p50": 0.3093851132686084,
+      "f1_best": 0.41589779985805536
+    },
+    {
+      "algorithm": "LightGBM",
+      "encoding": "OHE + frequency",
+      "inner_cv_pr_auc": 0.4616631076502157,
+      "pr_auc": 0.4051574887487302,
+      "roc_auc": 0.8953086675192536,
+      "brier": 0.0271499602824895,
+      "recall_at_p30": 0.5741100323624595,
+      "recall_at_p50": 0.37475728155339805,
+      "f1_best": 0.4382640586797066
+    },
+    {
+      "algorithm": "LightGBM",
+      "encoding": "Native categorical",
+      "inner_cv_pr_auc": 0.4424221955782182,
+      "pr_auc": 0.3968612492152899,
+      "roc_auc": 0.8961748241699439,
+      "brier": 0.027411190327460512,
+      "recall_at_p30": 0.5637540453074433,
+      "recall_at_p50": 0.35080906148867314,
+      "f1_best": 0.4322274881516588
+    },
+    {
+      "algorithm": "CatBoost",
+      "encoding": "OHE + frequency",
+      "inner_cv_pr_auc": 0.44406972876778994,
+      "pr_auc": 0.3985513116305311,
+      "roc_auc": 0.8930497521609111,
+      "brier": 0.027330947509106248,
+      "recall_at_p30": 0.566990291262136,
+      "recall_at_p50": 0.3572815533980582,
+      "f1_best": 0.4366754617414248
+    },
+    {
+      "algorithm": "CatBoost",
+      "encoding": "Native categorical",
+      "inner_cv_pr_auc": 0.4651116270634841,
+      "pr_auc": 0.4211619555276887,
+      "roc_auc": 0.8992147334961698,
+      "brier": 0.0267205001713401,
+      "recall_at_p30": 0.6032362459546926,
+      "recall_at_p50": 0.3857605177993528,
+      "f1_best": 0.4577527423658464
+    }
+  ],
+  "complete_record_cohort": [
+    {
+      "cohort": "Strict complete-record (train & val: 0/9 core fields blank)",
+      "model": "CatBoost native \u2014 Full (no missingness in core fields)",
+      "n_train": 20344,
+      "n_val": 6584,
+      "val_damaged": 516,
+      "val_damage_rate": 0.07837181044957472,
+      "pr_auc": 0.46998750262310607,
+      "lift": 5.996894800911881,
+      "roc_auc": 0.8618821955818552,
+      "brier": 0.05358605156629516
+    },
+    {
+      "cohort": "Strict complete-record (train & val: 0/9 core fields blank)",
+      "model": "CatBoost native \u2014 Pre-impact (no SPECIES/SIZE, no core missingness)",
+      "n_train": 20344,
+      "n_val": 6584,
+      "val_damaged": 516,
+      "val_damage_rate": 0.07837181044957472,
+      "pr_auc": 0.34007106306892154,
+      "lift": 4.33920131636779,
+      "roc_auc": 0.7879784918213734,
+      "brier": 0.06140219404510746
+    },
+    {
+      "cohort": "Strict complete-record (train & val: 0/9 core fields blank)",
+      "model": "Residual non-core missingness only (LightGBM)",
+      "n_train": 20344,
+      "n_val": 6584,
+      "val_damaged": 516,
+      "val_damage_rate": 0.07837181044957472,
+      "pr_auc": 0.1438722965709794,
+      "lift": 1.835765892680869,
+      "roc_auc": 0.6306390941423556,
+      "brier": 0.07013602416440298
+    }
+  ],
+  "completeness_propensity_quintiles": [
+    {
+      "propensity_quintile": "Q1 (lowest)",
+      "n": 8399,
+      "damaged": 0,
+      "damage_rate": 0.0,
+      "mean_p_comp": 4.947661873847183e-06,
+      "model": "CatBoost native (Full)",
+      "pr_auc": NaN,
+      "lift": NaN,
+      "roc_auc": NaN
+    },
+    {
+      "propensity_quintile": "Q1 (lowest)",
+      "n": 8399,
+      "damaged": 0,
+      "damage_rate": 0.0,
+      "mean_p_comp": 4.947661873847183e-06,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": NaN,
+      "lift": NaN,
+      "roc_auc": NaN
+    },
+    {
+      "propensity_quintile": "Q1 (lowest)",
+      "n": 8399,
+      "damaged": 0,
+      "damage_rate": 0.0,
+      "mean_p_comp": 4.947661873847183e-06,
+      "model": "Completeness propensity only",
+      "pr_auc": NaN,
+      "lift": NaN,
+      "roc_auc": NaN
+    },
+    {
+      "propensity_quintile": "Q2",
+      "n": 8398,
+      "damaged": 81,
+      "damage_rate": 0.009645153608001906,
+      "mean_p_comp": 0.008581535752393342,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.10516485847836371,
+      "lift": 10.903388660509856,
+      "roc_auc": 0.8735818500557389
+    },
+    {
+      "propensity_quintile": "Q2",
+      "n": 8398,
+      "damaged": 81,
+      "damage_rate": 0.009645153608001906,
+      "mean_p_comp": 0.008581535752393342,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.05340413898341233,
+      "lift": 5.536888384971564,
+      "roc_auc": 0.8360163698627087
+    },
+    {
+      "propensity_quintile": "Q2",
+      "n": 8398,
+      "damaged": 81,
+      "damage_rate": 0.009645153608001906,
+      "mean_p_comp": 0.008581535752393342,
+      "model": "Completeness propensity only",
+      "pr_auc": 0.021067046138593278,
+      "lift": 2.184210536690202,
+      "roc_auc": 0.7683971695634555
+    },
+    {
+      "propensity_quintile": "Q3",
+      "n": 8399,
+      "damaged": 274,
+      "damage_rate": 0.0326229313013454,
+      "mean_p_comp": 0.035158803089877254,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.26413901195025014,
+      "lift": 8.096728326168433,
+      "roc_auc": 0.8213082537900057
+    },
+    {
+      "propensity_quintile": "Q3",
+      "n": 8399,
+      "damaged": 274,
+      "damage_rate": 0.0326229313013454,
+      "mean_p_comp": 0.035158803089877254,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.11891033096607646,
+      "lift": 3.6449922254893288,
+      "roc_auc": 0.709291184727681
+    },
+    {
+      "propensity_quintile": "Q3",
+      "n": 8399,
+      "damaged": 274,
+      "damage_rate": 0.0326229313013454,
+      "mean_p_comp": 0.035158803089877254,
+      "model": "Completeness propensity only",
+      "pr_auc": 0.03228716261240161,
+      "lift": 0.9897075867940186,
+      "roc_auc": 0.5030692869174621
+    },
+    {
+      "propensity_quintile": "Q4",
+      "n": 8398,
+      "damaged": 394,
+      "damage_rate": 0.04691593236484878,
+      "mean_p_comp": 0.05164154668320571,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.26657258826808256,
+      "lift": 5.68192029511512,
+      "roc_auc": 0.8049517436713117
+    },
+    {
+      "propensity_quintile": "Q4",
+      "n": 8398,
+      "damaged": 394,
+      "damage_rate": 0.04691593236484878,
+      "mean_p_comp": 0.05164154668320571,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.15129097665844332,
+      "lift": 3.224724928877175,
+      "roc_auc": 0.7073607866117704
+    },
+    {
+      "propensity_quintile": "Q4",
+      "n": 8398,
+      "damaged": 394,
+      "damage_rate": 0.04691593236484878,
+      "mean_p_comp": 0.05164154668320571,
+      "model": "Completeness propensity only",
+      "pr_auc": 0.059166635750000036,
+      "lift": 1.261120322407361,
+      "roc_auc": 0.5787347443029754
+    },
+    {
+      "propensity_quintile": "Q5 (highest)",
+      "n": 8399,
+      "damaged": 796,
+      "damage_rate": 0.0947731872842005,
+      "mean_p_comp": 0.11543222229177155,
+      "model": "CatBoost native (Full)",
+      "pr_auc": 0.5597926925711899,
+      "lift": 5.9066568152078185,
+      "roc_auc": 0.881979276892155
+    },
+    {
+      "propensity_quintile": "Q5 (highest)",
+      "n": 8399,
+      "damaged": 796,
+      "damage_rate": 0.0947731872842005,
+      "mean_p_comp": 0.11543222229177155,
+      "model": "CatBoost native (Pre-impact)",
+      "pr_auc": 0.37919948925508395,
+      "lift": 4.001126269162626,
+      "roc_auc": 0.8065184531099534
+    },
+    {
+      "propensity_quintile": "Q5 (highest)",
+      "n": 8399,
+      "damaged": 796,
+      "damage_rate": 0.0947731872842005,
+      "mean_p_comp": 0.11543222229177155,
+      "model": "Completeness propensity only",
+      "pr_auc": 0.17962476768781804,
+      "lift": 1.8953120902135474,
+      "roc_auc": 0.6413024943208744
+    }
+  ],
+  "train_cost_aos_context": {
+    "train_years": "2014-2022",
+    "n_train_damaging": 5849,
+    "fields": {
+      "COST_REPAIRS_INFL_ADJ": {
+        "n_nonnull": 1462,
+        "n_positive": 1462,
+        "pct_damaging_reporting_positive": 25.0,
+        "median_positive": 17634.5,
+        "q25_positive": 3968.2,
+        "q75_positive": 64000.0,
+        "q90_positive": 250542.0,
+        "mean_positive": 172838.8
+      },
+      "COST_OTHER_INFL_ADJ": {
+        "n_nonnull": 567,
+        "n_positive": 567,
+        "pct_damaging_reporting_positive": 9.69,
+        "median_positive": 12436.0,
+        "q25_positive": 2622.0,
+        "q75_positive": 39330.0,
+        "q90_positive": 132220.0,
+        "mean_positive": 84476.9
+      },
+      "AOS": {
+        "n_nonnull": 1743,
+        "n_positive": 1743,
+        "pct_damaging_reporting_positive": 29.8,
+        "median_positive": 31.0,
+        "q25_positive": 10.0,
+        "q75_positive": 96.0,
+        "q90_positive": 300.0,
+        "mean_positive": 144.1
+      }
+    }
+  }
+}

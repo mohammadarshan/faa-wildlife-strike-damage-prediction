@@ -1,0 +1,1135 @@
+{
+  "split": "test",
+  "tag": "_common",
+  "n": 24457,
+  "damage_rate": 0.03700372081612626,
+  "models": {
+    "Logistic regression": {
+      "chosen_method": "shift",
+      "raw_metrics": {
+        "brier": 0.02917418597504679,
+        "log_loss": 0.11788959543237952,
+        "ece": 0.005838018645956268,
+        "tail_ece_05": 0.00879939516042237,
+        "tail_ece_09": 0.012567445202252968,
+        "mean_pred_over_observed": 1.1114385681233143,
+        "cal_slope": 1.024399334935092,
+        "cal_intercept": -0.07527564241913393,
+        "pr_auc": 0.33067438738022653
+      },
+      "cal_metrics": {
+        "brier": 0.029171755643363887,
+        "log_loss": 0.11763303445422092,
+        "ece": 0.00475581781984503,
+        "tail_ece_05": 0.009059198196896864,
+        "tail_ece_09": 0.020782587053409345,
+        "mean_pred_over_observed": 1.0212495406493691,
+        "cal_slope": 1.0242456249116578,
+        "cal_intercept": 0.032463009800318174,
+        "pr_auc": 0.33067438738022653
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20085,
+          "damaged": 275,
+          "mean_pred": 0.0172,
+          "obs_rate": 0.0137,
+          "ci_lo": 0.0122,
+          "ci_hi": 0.0154,
+          "obs_minus_pred": -0.0035,
+          "obs_over_pred": 0.796
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 2205,
+          "damaged": 124,
+          "mean_pred": 0.064,
+          "obs_rate": 0.0562,
+          "ci_lo": 0.0474,
+          "ci_hi": 0.0666,
+          "obs_minus_pred": -0.0077,
+          "obs_over_pred": 0.879
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1037,
+          "damaged": 110,
+          "mean_pred": 0.1234,
+          "obs_rate": 0.1061,
+          "ci_lo": 0.0888,
+          "ci_hi": 0.1263,
+          "obs_minus_pred": -0.0173,
+          "obs_over_pred": 0.859
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 430,
+          "damaged": 84,
+          "mean_pred": 0.2062,
+          "obs_rate": 0.1953,
+          "ci_lo": 0.1606,
+          "ci_hi": 0.2355,
+          "obs_minus_pred": -0.0108,
+          "obs_over_pred": 0.947
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 501,
+          "damaged": 182,
+          "mean_pred": 0.3523,
+          "obs_rate": 0.3633,
+          "ci_lo": 0.3223,
+          "ci_hi": 0.4063,
+          "obs_minus_pred": 0.011,
+          "obs_over_pred": 1.031
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 199,
+          "damaged": 130,
+          "mean_pred": 0.6334,
+          "obs_rate": 0.6533,
+          "ci_lo": 0.5848,
+          "ci_hi": 0.7159,
+          "obs_minus_pred": 0.0199,
+          "obs_over_pred": 1.031
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20600,
+          "damaged": 300,
+          "mean_pred": 0.0163,
+          "obs_rate": 0.0146,
+          "ci_lo": 0.013,
+          "ci_hi": 0.0163,
+          "obs_minus_pred": -0.0018,
+          "obs_over_pred": 0.892
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1893,
+          "damaged": 117,
+          "mean_pred": 0.0638,
+          "obs_rate": 0.0618,
+          "ci_lo": 0.0518,
+          "ci_hi": 0.0736,
+          "obs_minus_pred": -0.002,
+          "obs_over_pred": 0.969
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 940,
+          "damaged": 115,
+          "mean_pred": 0.124,
+          "obs_rate": 0.1223,
+          "ci_lo": 0.1029,
+          "ci_hi": 0.1448,
+          "obs_minus_pred": -0.0016,
+          "obs_over_pred": 0.987
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 388,
+          "damaged": 80,
+          "mean_pred": 0.2052,
+          "obs_rate": 0.2062,
+          "ci_lo": 0.1689,
+          "ci_hi": 0.2492,
+          "obs_minus_pred": 0.001,
+          "obs_over_pred": 1.005
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 473,
+          "damaged": 182,
+          "mean_pred": 0.3531,
+          "obs_rate": 0.3848,
+          "ci_lo": 0.342,
+          "ci_hi": 0.4294,
+          "obs_minus_pred": 0.0317,
+          "obs_over_pred": 1.09
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 163,
+          "damaged": 111,
+          "mean_pred": 0.6375,
+          "obs_rate": 0.681,
+          "ci_lo": 0.606,
+          "ci_hi": 0.7477,
+          "obs_minus_pred": 0.0435,
+          "obs_over_pred": 1.068
+        }
+      ]
+    },
+    "Random forest": {
+      "chosen_method": "platt",
+      "raw_metrics": {
+        "brier": 0.027968036520589948,
+        "log_loss": 0.11189520977351038,
+        "ece": 0.008159872057468237,
+        "tail_ece_05": 0.024978148518330738,
+        "tail_ece_09": 0.0402918561668373,
+        "mean_pred_over_observed": 1.1983139503151434,
+        "cal_slope": 1.126325787355897,
+        "cal_intercept": 0.03735512890724021,
+        "pr_auc": 0.3892303909654504
+      },
+      "cal_metrics": {
+        "brier": 0.027774281937540356,
+        "log_loss": 0.11078446949077556,
+        "ece": 0.004125094821335941,
+        "tail_ece_05": 0.02039625327347175,
+        "tail_ece_09": 0.024276466780025624,
+        "mean_pred_over_observed": 1.0570748403757835,
+        "cal_slope": 1.013854151892382,
+        "cal_intercept": -0.040944613021297045,
+        "pr_auc": 0.3892303909654504
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 19086,
+          "damaged": 209,
+          "mean_pred": 0.0153,
+          "obs_rate": 0.011,
+          "ci_lo": 0.0096,
+          "ci_hi": 0.0125,
+          "obs_minus_pred": -0.0043,
+          "obs_over_pred": 0.716
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 2639,
+          "damaged": 112,
+          "mean_pred": 0.065,
+          "obs_rate": 0.0424,
+          "ci_lo": 0.0354,
+          "ci_hi": 0.0508,
+          "obs_minus_pred": -0.0226,
+          "obs_over_pred": 0.653
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1324,
+          "damaged": 122,
+          "mean_pred": 0.122,
+          "obs_rate": 0.0921,
+          "ci_lo": 0.0777,
+          "ci_hi": 0.1089,
+          "obs_minus_pred": -0.0299,
+          "obs_over_pred": 0.755
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 559,
+          "damaged": 89,
+          "mean_pred": 0.2031,
+          "obs_rate": 0.1592,
+          "ci_lo": 0.1312,
+          "ci_hi": 0.1919,
+          "obs_minus_pred": -0.0439,
+          "obs_over_pred": 0.784
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 648,
+          "damaged": 220,
+          "mean_pred": 0.3399,
+          "obs_rate": 0.3395,
+          "ci_lo": 0.3041,
+          "ci_hi": 0.3768,
+          "obs_minus_pred": -0.0004,
+          "obs_over_pred": 0.999
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 201,
+          "damaged": 153,
+          "mean_pred": 0.6247,
+          "obs_rate": 0.7612,
+          "ci_lo": 0.6977,
+          "ci_hi": 0.8149,
+          "obs_minus_pred": 0.1365,
+          "obs_over_pred": 1.218
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20349,
+          "damaged": 253,
+          "mean_pred": 0.0133,
+          "obs_rate": 0.0124,
+          "ci_lo": 0.011,
+          "ci_hi": 0.0141,
+          "obs_minus_pred": -0.0008,
+          "obs_over_pred": 0.937
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1759,
+          "damaged": 97,
+          "mean_pred": 0.066,
+          "obs_rate": 0.0551,
+          "ci_lo": 0.0454,
+          "ci_hi": 0.0668,
+          "obs_minus_pred": -0.0109,
+          "obs_over_pred": 0.835
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1088,
+          "damaged": 110,
+          "mean_pred": 0.1242,
+          "obs_rate": 0.1011,
+          "ci_lo": 0.0846,
+          "ci_hi": 0.1204,
+          "obs_minus_pred": -0.0231,
+          "obs_over_pred": 0.814
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 457,
+          "damaged": 81,
+          "mean_pred": 0.2061,
+          "obs_rate": 0.1772,
+          "ci_lo": 0.145,
+          "ci_hi": 0.2149,
+          "obs_minus_pred": -0.0288,
+          "obs_over_pred": 0.86
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 585,
+          "damaged": 201,
+          "mean_pred": 0.3432,
+          "obs_rate": 0.3436,
+          "ci_lo": 0.3062,
+          "ci_hi": 0.383,
+          "obs_minus_pred": 0.0004,
+          "obs_over_pred": 1.001
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 219,
+          "damaged": 163,
+          "mean_pred": 0.6415,
+          "obs_rate": 0.7443,
+          "ci_lo": 0.6826,
+          "ci_hi": 0.7975,
+          "obs_minus_pred": 0.1028,
+          "obs_over_pred": 1.16
+        }
+      ]
+    },
+    "XGBoost": {
+      "chosen_method": "shift",
+      "raw_metrics": {
+        "brier": 0.02748800642410608,
+        "log_loss": 0.10999945519888905,
+        "ece": 0.005254491577612288,
+        "tail_ece_05": 0.011479297072824714,
+        "tail_ece_09": 0.015487767455335671,
+        "mean_pred_over_observed": 1.1223186095525448,
+        "cal_slope": 1.0418226865820834,
+        "cal_intercept": -0.060160757448809964,
+        "pr_auc": 0.3961762260202123
+      },
+      "cal_metrics": {
+        "brier": 0.027456479037957525,
+        "log_loss": 0.10970466535991762,
+        "ece": 0.0032224274518554688,
+        "tail_ece_05": 0.008845178259921115,
+        "tail_ece_09": 0.011578297972615833,
+        "mean_pred_over_observed": 1.0426109985565712,
+        "cal_slope": 1.041724275068465,
+        "cal_intercept": 0.04210971506348782,
+        "pr_auc": 0.3961762260202123
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20446,
+          "damaged": 256,
+          "mean_pred": 0.0157,
+          "obs_rate": 0.0125,
+          "ci_lo": 0.0111,
+          "ci_hi": 0.0141,
+          "obs_minus_pred": -0.0032,
+          "obs_over_pred": 0.798
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1855,
+          "damaged": 101,
+          "mean_pred": 0.0653,
+          "obs_rate": 0.0544,
+          "ci_lo": 0.045,
+          "ci_hi": 0.0657,
+          "obs_minus_pred": -0.0109,
+          "obs_over_pred": 0.834
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 942,
+          "damaged": 110,
+          "mean_pred": 0.1206,
+          "obs_rate": 0.1168,
+          "ci_lo": 0.0978,
+          "ci_hi": 0.1389,
+          "obs_minus_pred": -0.0038,
+          "obs_over_pred": 0.968
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 389,
+          "damaged": 67,
+          "mean_pred": 0.2064,
+          "obs_rate": 0.1722,
+          "ci_lo": 0.138,
+          "ci_hi": 0.2129,
+          "obs_minus_pred": -0.0342,
+          "obs_over_pred": 0.834
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 522,
+          "damaged": 160,
+          "mean_pred": 0.346,
+          "obs_rate": 0.3065,
+          "ci_lo": 0.2685,
+          "ci_hi": 0.3474,
+          "obs_minus_pred": -0.0394,
+          "obs_over_pred": 0.886
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 303,
+          "damaged": 211,
+          "mean_pred": 0.658,
+          "obs_rate": 0.6964,
+          "ci_lo": 0.6424,
+          "ci_hi": 0.7454,
+          "obs_minus_pred": 0.0384,
+          "obs_over_pred": 1.058
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20871,
+          "damaged": 277,
+          "mean_pred": 0.0149,
+          "obs_rate": 0.0133,
+          "ci_lo": 0.0118,
+          "ci_hi": 0.0149,
+          "obs_minus_pred": -0.0017,
+          "obs_over_pred": 0.888
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1624,
+          "damaged": 95,
+          "mean_pred": 0.0659,
+          "obs_rate": 0.0585,
+          "ci_lo": 0.0481,
+          "ci_hi": 0.071,
+          "obs_minus_pred": -0.0074,
+          "obs_over_pred": 0.887
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 836,
+          "damaged": 104,
+          "mean_pred": 0.1219,
+          "obs_rate": 0.1244,
+          "ci_lo": 0.1037,
+          "ci_hi": 0.1485,
+          "obs_minus_pred": 0.0025,
+          "obs_over_pred": 1.02
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 375,
+          "damaged": 74,
+          "mean_pred": 0.2073,
+          "obs_rate": 0.1973,
+          "ci_lo": 0.1602,
+          "ci_hi": 0.2406,
+          "obs_minus_pred": -0.01,
+          "obs_over_pred": 0.952
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 481,
+          "damaged": 163,
+          "mean_pred": 0.349,
+          "obs_rate": 0.3389,
+          "ci_lo": 0.298,
+          "ci_hi": 0.3823,
+          "obs_minus_pred": -0.0101,
+          "obs_over_pred": 0.971
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 270,
+          "damaged": 192,
+          "mean_pred": 0.6554,
+          "obs_rate": 0.7111,
+          "ci_lo": 0.6544,
+          "ci_hi": 0.7619,
+          "obs_minus_pred": 0.0557,
+          "obs_over_pred": 1.085
+        }
+      ]
+    },
+    "LightGBM": {
+      "chosen_method": "shift",
+      "raw_metrics": {
+        "brier": 0.027447184130673253,
+        "log_loss": 0.10991311741547778,
+        "ece": 0.005225035864856233,
+        "tail_ece_05": 0.013921440647177735,
+        "tail_ece_09": 0.015768294470637663,
+        "mean_pred_over_observed": 1.1243226640347024,
+        "cal_slope": 1.0225457444200894,
+        "cal_intercept": -0.10652699530743527,
+        "pr_auc": 0.39616891482386113
+      },
+      "cal_metrics": {
+        "brier": 0.02740270042203157,
+        "log_loss": 0.10960403653350627,
+        "ece": 0.002584876217369916,
+        "tail_ece_05": 0.0036189718116895575,
+        "tail_ece_09": 0.007597278549843267,
+        "mean_pred_over_observed": 1.042307520388169,
+        "cal_slope": 1.0224969689606684,
+        "cal_intercept": -0.0027982829557417497,
+        "pr_auc": 0.39616891482386113
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20457,
+          "damaged": 256,
+          "mean_pred": 0.0153,
+          "obs_rate": 0.0125,
+          "ci_lo": 0.0111,
+          "ci_hi": 0.0141,
+          "obs_minus_pred": -0.0028,
+          "obs_over_pred": 0.818
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1812,
+          "damaged": 98,
+          "mean_pred": 0.0658,
+          "obs_rate": 0.0541,
+          "ci_lo": 0.0446,
+          "ci_hi": 0.0655,
+          "obs_minus_pred": -0.0117,
+          "obs_over_pred": 0.822
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 957,
+          "damaged": 107,
+          "mean_pred": 0.1211,
+          "obs_rate": 0.1118,
+          "ci_lo": 0.0934,
+          "ci_hi": 0.1333,
+          "obs_minus_pred": -0.0093,
+          "obs_over_pred": 0.923
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 393,
+          "damaged": 70,
+          "mean_pred": 0.2044,
+          "obs_rate": 0.1781,
+          "ci_lo": 0.1435,
+          "ci_hi": 0.219,
+          "obs_minus_pred": -0.0263,
+          "obs_over_pred": 0.871
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 533,
+          "damaged": 162,
+          "mean_pred": 0.3464,
+          "obs_rate": 0.3039,
+          "ci_lo": 0.2664,
+          "ci_hi": 0.3443,
+          "obs_minus_pred": -0.0424,
+          "obs_over_pred": 0.877
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 305,
+          "damaged": 212,
+          "mean_pred": 0.671,
+          "obs_rate": 0.6951,
+          "ci_lo": 0.6413,
+          "ci_hi": 0.7441,
+          "obs_minus_pred": 0.0241,
+          "obs_over_pred": 1.036
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20870,
+          "damaged": 276,
+          "mean_pred": 0.0145,
+          "obs_rate": 0.0132,
+          "ci_lo": 0.0118,
+          "ci_hi": 0.0149,
+          "obs_minus_pred": -0.0013,
+          "obs_over_pred": 0.91
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1589,
+          "damaged": 94,
+          "mean_pred": 0.0661,
+          "obs_rate": 0.0592,
+          "ci_lo": 0.0486,
+          "ci_hi": 0.0719,
+          "obs_minus_pred": -0.007,
+          "obs_over_pred": 0.894
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 871,
+          "damaged": 103,
+          "mean_pred": 0.1223,
+          "obs_rate": 0.1183,
+          "ci_lo": 0.0985,
+          "ci_hi": 0.1414,
+          "obs_minus_pred": -0.0041,
+          "obs_over_pred": 0.967
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 365,
+          "damaged": 81,
+          "mean_pred": 0.2071,
+          "obs_rate": 0.2219,
+          "ci_lo": 0.1823,
+          "ci_hi": 0.2673,
+          "obs_minus_pred": 0.0148,
+          "obs_over_pred": 1.072
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 492,
+          "damaged": 152,
+          "mean_pred": 0.3487,
+          "obs_rate": 0.3089,
+          "ci_lo": 0.2697,
+          "ci_hi": 0.3511,
+          "obs_minus_pred": -0.0398,
+          "obs_over_pred": 0.886
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 270,
+          "damaged": 199,
+          "mean_pred": 0.671,
+          "obs_rate": 0.737,
+          "ci_lo": 0.6815,
+          "ci_hi": 0.786,
+          "obs_minus_pred": 0.0661,
+          "obs_over_pred": 1.098
+        }
+      ]
+    },
+    "CatBoost (native)": {
+      "chosen_method": "shift",
+      "raw_metrics": {
+        "brier": 0.027274210767612914,
+        "log_loss": 0.10853485784672416,
+        "ece": 0.0041936781352921075,
+        "tail_ece_05": 0.016709107307019244,
+        "tail_ece_09": 0.025822289546031475,
+        "mean_pred_over_observed": 1.0788161203692566,
+        "cal_slope": 0.9535357230035594,
+        "cal_intercept": -0.21018392682460807,
+        "pr_auc": 0.4021648794732752
+      },
+      "cal_metrics": {
+        "brier": 0.027250348871615388,
+        "log_loss": 0.10843417407732642,
+        "ece": 0.0035370739964018134,
+        "tail_ece_05": 0.019437126041968122,
+        "tail_ece_09": 0.026543607448552945,
+        "mean_pred_over_observed": 1.0456531470236423,
+        "cal_slope": 0.9524052645377967,
+        "cal_intercept": -0.17143012292415286,
+        "pr_auc": 0.4021648794732752
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20706,
+          "damaged": 257,
+          "mean_pred": 0.0134,
+          "obs_rate": 0.0124,
+          "ci_lo": 0.011,
+          "ci_hi": 0.014,
+          "obs_minus_pred": -0.001,
+          "obs_over_pred": 0.925
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1725,
+          "damaged": 103,
+          "mean_pred": 0.0642,
+          "obs_rate": 0.0597,
+          "ci_lo": 0.0495,
+          "ci_hi": 0.0719,
+          "obs_minus_pred": -0.0045,
+          "obs_over_pred": 0.93
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 822,
+          "damaged": 88,
+          "mean_pred": 0.1212,
+          "obs_rate": 0.1071,
+          "ci_lo": 0.0877,
+          "ci_hi": 0.1301,
+          "obs_minus_pred": -0.0141,
+          "obs_over_pred": 0.884
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 358,
+          "damaged": 76,
+          "mean_pred": 0.2061,
+          "obs_rate": 0.2123,
+          "ci_lo": 0.1731,
+          "ci_hi": 0.2576,
+          "obs_minus_pred": 0.0062,
+          "obs_over_pred": 1.03
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 515,
+          "damaged": 160,
+          "mean_pred": 0.3485,
+          "obs_rate": 0.3107,
+          "ci_lo": 0.2722,
+          "ci_hi": 0.3519,
+          "obs_minus_pred": -0.0378,
+          "obs_over_pred": 0.892
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 331,
+          "damaged": 221,
+          "mean_pred": 0.7099,
+          "obs_rate": 0.6677,
+          "ci_lo": 0.6153,
+          "ci_hi": 0.7162,
+          "obs_minus_pred": -0.0422,
+          "obs_over_pred": 0.94
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 20973,
+          "damaged": 263,
+          "mean_pred": 0.0133,
+          "obs_rate": 0.0125,
+          "ci_lo": 0.0111,
+          "ci_hi": 0.0141,
+          "obs_minus_pred": -0.0008,
+          "obs_over_pred": 0.942
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 1520,
+          "damaged": 100,
+          "mean_pred": 0.0649,
+          "obs_rate": 0.0658,
+          "ci_lo": 0.0544,
+          "ci_hi": 0.0794,
+          "obs_minus_pred": 0.0009,
+          "obs_over_pred": 1.013
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 798,
+          "damaged": 92,
+          "mean_pred": 0.1212,
+          "obs_rate": 0.1153,
+          "ci_lo": 0.0949,
+          "ci_hi": 0.1393,
+          "obs_minus_pred": -0.0059,
+          "obs_over_pred": 0.951
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 353,
+          "damaged": 79,
+          "mean_pred": 0.2069,
+          "obs_rate": 0.2238,
+          "ci_lo": 0.1834,
+          "ci_hi": 0.2701,
+          "obs_minus_pred": 0.0169,
+          "obs_over_pred": 1.082
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 493,
+          "damaged": 157,
+          "mean_pred": 0.3485,
+          "obs_rate": 0.3185,
+          "ci_lo": 0.2789,
+          "ci_hi": 0.3609,
+          "obs_minus_pred": -0.03,
+          "obs_over_pred": 0.914
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 320,
+          "damaged": 214,
+          "mean_pred": 0.7089,
+          "obs_rate": 0.6687,
+          "ci_lo": 0.6154,
+          "ci_hi": 0.718,
+          "obs_minus_pred": -0.0401,
+          "obs_over_pred": 0.943
+        }
+      ]
+    },
+    "Species-size rule (baseline)": {
+      "chosen_method": "shift",
+      "raw_metrics": {
+        "brier": 0.032962895481311184,
+        "log_loss": 0.1370695471552199,
+        "ece": 0.0055490720329733085,
+        "tail_ece_05": 0.022187660741763225,
+        "tail_ece_09": 0.022187660741763225,
+        "mean_pred_over_observed": 1.0526599932508023,
+        "cal_slope": 1.0448884973678931,
+        "cal_intercept": 0.06571721269189672,
+        "pr_auc": 0.13620249267811263
+      },
+      "cal_metrics": {
+        "brier": 0.03299381164747804,
+        "log_loss": 0.1370649164533532,
+        "ece": 0.0060870396968142155,
+        "tail_ece_05": 0.026263125582830393,
+        "tail_ece_09": 0.026263125582830393,
+        "mean_pred_over_observed": 0.9511248722344177,
+        "cal_slope": 1.0452813874362883,
+        "cal_intercept": 0.18414546874536644,
+        "pr_auc": 0.13620249267811263
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 21727,
+          "damaged": 443,
+          "mean_pred": 0.0235,
+          "obs_rate": 0.0204,
+          "ci_lo": 0.0186,
+          "ci_hi": 0.0224,
+          "obs_minus_pred": -0.0031,
+          "obs_over_pred": 0.869
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1780,
+          "damaged": 217,
+          "mean_pred": 0.1149,
+          "obs_rate": 0.1219,
+          "ci_lo": 0.1075,
+          "ci_hi": 0.1379,
+          "obs_minus_pred": 0.007,
+          "obs_over_pred": 1.061
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 950,
+          "damaged": 245,
+          "mean_pred": 0.2508,
+          "obs_rate": 0.2579,
+          "ci_lo": 0.2311,
+          "ci_hi": 0.2867,
+          "obs_minus_pred": 0.0071,
+          "obs_over_pred": 1.028
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 21727,
+          "damaged": 443,
+          "mean_pred": 0.021,
+          "obs_rate": 0.0204,
+          "ci_lo": 0.0186,
+          "ci_hi": 0.0224,
+          "obs_minus_pred": -0.0006,
+          "obs_over_pred": 0.969
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1780,
+          "damaged": 217,
+          "mean_pred": 0.1039,
+          "obs_rate": 0.1219,
+          "ci_lo": 0.1075,
+          "ci_hi": 0.1379,
+          "obs_minus_pred": 0.018,
+          "obs_over_pred": 1.173
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 950,
+          "damaged": 245,
+          "mean_pred": 0.2303,
+          "obs_rate": 0.2579,
+          "ci_lo": 0.2311,
+          "ci_hi": 0.2867,
+          "obs_minus_pred": 0.0276,
+          "obs_over_pred": 1.12
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 0,
+          "damaged": 0,
+          "mean_pred": null,
+          "obs_rate": null,
+          "ci_lo": null,
+          "ci_hi": null,
+          "obs_minus_pred": null,
+          "obs_over_pred": null
+        }
+      ]
+    },
+    "Neural network": {
+      "chosen_method": "platt",
+      "raw_metrics": {
+        "brier": 0.0284298076467297,
+        "log_loss": 0.11489955387226439,
+        "ece": 0.01410709603492848,
+        "tail_ece_05": 0.051229091092905535,
+        "tail_ece_09": 0.06630424813200267,
+        "mean_pred_over_observed": 1.293156346448902,
+        "cal_slope": 0.870989772017521,
+        "cal_intercept": -0.5985701235475348,
+        "pr_auc": 0.38849782161378843
+      },
+      "cal_metrics": {
+        "brier": 0.0278000462428174,
+        "log_loss": 0.11250139377158598,
+        "ece": 0.005401883863643701,
+        "tail_ece_05": 0.019127254796379636,
+        "tail_ece_09": 0.024318511022446303,
+        "mean_pred_over_observed": 1.0690593730575748,
+        "cal_slope": 0.9959820425216355,
+        "cal_intercept": -0.09383028660347922,
+        "pr_auc": 0.38849782161378843
+      },
+      "raw_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 19055,
+          "damaged": 223,
+          "mean_pred": 0.0111,
+          "obs_rate": 0.0117,
+          "ci_lo": 0.0103,
+          "ci_hi": 0.0133,
+          "obs_minus_pred": 0.0006,
+          "obs_over_pred": 1.054
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 2282,
+          "damaged": 85,
+          "mean_pred": 0.0679,
+          "obs_rate": 0.0372,
+          "ci_lo": 0.0302,
+          "ci_hi": 0.0458,
+          "obs_minus_pred": -0.0306,
+          "obs_over_pred": 0.549
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1572,
+          "damaged": 120,
+          "mean_pred": 0.1204,
+          "obs_rate": 0.0763,
+          "ci_lo": 0.0642,
+          "ci_hi": 0.0905,
+          "obs_minus_pred": -0.0441,
+          "obs_over_pred": 0.634
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 505,
+          "damaged": 69,
+          "mean_pred": 0.2078,
+          "obs_rate": 0.1366,
+          "ci_lo": 0.1094,
+          "ci_hi": 0.1693,
+          "obs_minus_pred": -0.0712,
+          "obs_over_pred": 0.657
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 629,
+          "damaged": 160,
+          "mean_pred": 0.3617,
+          "obs_rate": 0.2544,
+          "ci_lo": 0.2219,
+          "ci_hi": 0.2898,
+          "obs_minus_pred": -0.1074,
+          "obs_over_pred": 0.703
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 414,
+          "damaged": 248,
+          "mean_pred": 0.6814,
+          "obs_rate": 0.599,
+          "ci_lo": 0.5511,
+          "ci_hi": 0.6451,
+          "obs_minus_pred": -0.0824,
+          "obs_over_pred": 0.879
+        }
+      ],
+      "cal_bands": [
+        {
+          "band": "[0.00, 0.05)",
+          "n": 19629,
+          "damaged": 240,
+          "mean_pred": 0.012,
+          "obs_rate": 0.0122,
+          "ci_lo": 0.0108,
+          "ci_hi": 0.0139,
+          "obs_minus_pred": 0.0002,
+          "obs_over_pred": 1.019
+        },
+        {
+          "band": "[0.05, 0.09)",
+          "n": 2397,
+          "damaged": 112,
+          "mean_pred": 0.067,
+          "obs_rate": 0.0467,
+          "ci_lo": 0.039,
+          "ci_hi": 0.0559,
+          "obs_minus_pred": -0.0203,
+          "obs_over_pred": 0.697
+        },
+        {
+          "band": "[0.09, 0.17)",
+          "n": 1251,
+          "damaged": 124,
+          "mean_pred": 0.1195,
+          "obs_rate": 0.0991,
+          "ci_lo": 0.0838,
+          "ci_hi": 0.1169,
+          "obs_minus_pred": -0.0204,
+          "obs_over_pred": 0.83
+        },
+        {
+          "band": "[0.17, 0.25)",
+          "n": 401,
+          "damaged": 74,
+          "mean_pred": 0.2028,
+          "obs_rate": 0.1845,
+          "ci_lo": 0.1496,
+          "ci_hi": 0.2254,
+          "obs_minus_pred": -0.0183,
+          "obs_over_pred": 0.91
+        },
+        {
+          "band": "[0.25, 0.50)",
+          "n": 537,
+          "damaged": 179,
+          "mean_pred": 0.3491,
+          "obs_rate": 0.3333,
+          "ci_lo": 0.2948,
+          "ci_hi": 0.3743,
+          "obs_minus_pred": -0.0158,
+          "obs_over_pred": 0.955
+        },
+        {
+          "band": "[0.50, 1.00]",
+          "n": 242,
+          "damaged": 176,
+          "mean_pred": 0.6331,
+          "obs_rate": 0.7273,
+          "ci_lo": 0.6679,
+          "ci_hi": 0.7795,
+          "obs_minus_pred": 0.0942,
+          "obs_over_pred": 1.149
+        }
+      ]
+    }
+  }
+}

@@ -29,8 +29,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from src.calibration import NAMES, metrics
+from src.calibration import NAMES, metrics, plot_threshold_region_calibration, threshold_band_calibration
 from src.data_loading import ROOT
+import json
 
 RESULTS_DIR = ROOT / "reports" / "results"
 FIGURES_DIR = ROOT / "reports" / "figures"
@@ -134,12 +135,39 @@ def run(boot=1000, save=True, tag="", eval_split="test"):
         metric_df.to_csv(RESULTS_DIR / f"{prefix}_metrics{tag}.csv", index=False)
         table.drop(columns="model_key").to_csv(RESULTS_DIR / f"{prefix}_thresholds{tag}.csv", index=False)
         plot(table, FIGURES_DIR / f"{prefix}_cost_savings{tag}.png")
+
+        # Save threshold-region calibration plot & bands on test/forward split (Reviewer Comment 8)
+        model_probs = {
+            NAMES.get(m, m): (test[f"prob_{m}"].to_numpy(float), cal_test[m], fitted[m]["method"])
+            for m in models
+        }
+        plot_threshold_region_calibration(
+            yt, model_probs, FIGURES_DIR / f"{prefix}_calibration_threshold_region{tag}.png",
+            title_prefix=f"{'Test (2025)' if eval_split == 'test' else eval_split}"
+        )
+        band_payload = {
+            "split": eval_split,
+            "tag": tag,
+            "n": int(len(yt)),
+            "damage_rate": float(yt.mean()),
+            "models": {
+                NAMES.get(m, m): {
+                    "chosen_method": fitted[m]["method"],
+                    "raw_metrics": metrics(yt, test[f"prob_{m}"].to_numpy(float)),
+                    "cal_metrics": metrics(yt, cal_test[m]),
+                    "raw_bands": threshold_band_calibration(yt, test[f"prob_{m}"].to_numpy(float)),
+                    "cal_bands": threshold_band_calibration(yt, cal_test[m]),
+                }
+                for m in models
+            },
+        }
+        (RESULTS_DIR / f"calibration_threshold_bands_{prefix}{tag}.json").write_text(json.dumps(band_payload, indent=2) + "\n")
     return metric_df, table
 
 
 def plot(table, path):
     palette = {"CatBoost (native)": "#1f77b4", "XGBoost": "#ff7f0e", "LightGBM": "#2ca02c", "Random forest": "#9467bd",
-               "Neural network": "#8c564b", "Logistic regression": "#7f7f7f"}
+               "Neural network": "#8c564b", "Logistic regression": "#7f7f7f", "Species-size rule (baseline)": "#bcbd22"}
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.2))
     t = table[table.policy == "validation-optimal"]
     for name, g in t.groupby("model"):
