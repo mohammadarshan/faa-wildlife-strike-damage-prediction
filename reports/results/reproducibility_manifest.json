@@ -1,22 +1,22 @@
 {
   "git": {
-    "branch": "feature/reviewer-revisions",
-    "commit": "cfcea1f7a56a90e57e372598f3f9ade4b6bf016b"
+    "branch": "main",
+    "commit": "8fc2b9366e912a6104c75b90d14689417d240cd8"
   },
   "environment": {
-    "python_version": "3.13.11",
-    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-    "machine": "arm64",
+    "python_version": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
     "packages": {
       "pandas": "3.1.1",
-      "numpy": "2.5.5",
+      "numpy": "2.5.4",
       "scikit-learn": "1.9.1",
       "scipy": "1.18.1",
       "xgboost": "3.4.1",
       "lightgbm": "4.7.0",
       "catboost": "1.2.10",
       "torch": "2.15.0",
-      "optuna": "5.1.0",
+      "optuna": "5.0.0",
       "shap": "0.54.1",
       "matplotlib": "3.11.2",
       "seaborn": "0.13.2",
@@ -64,8 +64,8 @@
     "source_url": "https://wildlife.faa.gov/home",
     "raw_filename": "Public.xlsx",
     "raw_exists": true,
-    "raw_size_bytes": 191410424,
-    "raw_sha256": "c78a57006f1bdaaeb35598080520a4550d3f6508f9e8301202d3a172a7c0686b",
+    "raw_size_bytes": 158922218,
+    "raw_sha256": "7fcc2f3ef3adab7735b5546b1d53d6df28434b2153c668809310404d214793ab",
     "parquet_cache": "strikes_v2.parquet",
     "rows": 359495,
     "columns": 102,
