@@ -44,6 +44,7 @@ reports/results/  tuned settings and summaries (most CSVs are ignored by git)
 | `shap_groups.py` | Grouped SHAP and permutation importance, overall and by slice |
 | `test_evaluation.py` | Calibrated scores and cost-sensitive thresholds on 2025 (or the 2026 forward check); species-size baseline |
 | `reviewer_experiments.py` | Review-round analyses: controlled encoding comparison, strict complete-record cohort, completeness-propensity quintiles |
+| `controlled_benchmark.py` | Controlled 6-family validation benchmark: identical OHE+frequency, out-of-fold target encoding, scaling ablation, and regularization summary (2025 untouched) |
 | `export_reproducibility.py` | Writes `reports/results/reproducibility_manifest.json` (data snapshot hash, package versions, seeds, hyperparameters) |
 | `baselines.py`, `classical.py`, `classical_tuning.py`, `boosting.py`, `boosting_tuning.py`, `neural.py` | Earlier experiments: baselines, first model runs, and tuning on the validation years (kept for the record) |
 | `explainability.py`, `cost_thresholds.py`, `final_predictions.py` | Earlier SHAP, threshold and prediction scripts (validation-tuned models) |
@@ -70,6 +71,9 @@ python -m src.bootstrap_compare --tag _common_preimpact       # pre-impact paire
 python -m src.slices --tag _common                            # slice analysis
 python -m src.shap_groups                                     # grouped SHAP (about 10 minutes)
 python -m src.reviewer_experiments                            # encoding ablation, strict cohort, propensity quintiles
+python -m src.controlled_benchmark --models lr rf xgb lgb cb  # controlled encoding/scaling benchmark (validation only)
+python -m src.controlled_benchmark --models nn                # separate process on macOS (OpenMP/PyTorch)
+python -m src.controlled_benchmark --finalize                 # assemble controlled benchmark summary and figure
 # Last, once (2025 test year and the 2026 forward check):
 python -m src.common_tuning --final-only --include-test --include-forward
 python -m src.calibration --tag _common
@@ -96,6 +100,19 @@ Result file names include the split and the `--tag`, so runs do not overwrite ea
 - Wildlife information is what the model's accuracy depends on most, then aircraft and operator, then flight conditions; weather and time matter little.
 - Probabilities are close to calibrated in aggregate (less evenly in the high-probability tail), and the textbook threshold 1/(cost ratio + 1) does as well as a searched one, lowering an assumed misclassification cost by about 25% at 3:1 and 45% at 10:1 against the best no-model policy. These are not demonstrated financial savings.
 - Models keep predictive power within strictly complete records and within groups of similar predicted report completeness, but outcome-dependent reporting means we cannot attribute all of it to physical risk.
+
+### Controlled encoding and scaling benchmark (Validation 2023-24, common protocol; 2025 untouched)
+| Model family | Shared OHE + Freq (Scaled) | Shared OHE + Freq (Unscaled) | Shared OHE + TargetEnc (Scaled, re-tuned) | Model-idiomatic native |
+|---|---|---|---|---|
+| CatBoost | 0.396 | 0.396 | 0.409 | **0.415** |
+| XGBoost | **0.405** | 0.405 | **0.412** | 0.362 |
+| LightGBM | 0.404 | **0.405** | 0.411 | 0.397 |
+| Random forest | 0.393 | 0.393 | 0.406 | -- |
+| Neural network (MLP) | 0.376 | 0.298 | 0.397 | 0.386 |
+| Logistic regression | 0.331 | 0.078 | 0.365 | -- |
+
+- On an identical standardized OHE + frequency matrix, XGBoost (0.405) and LightGBM (0.404) lead CatBoost (0.396). Replacing frequency encoding on the 9 high-cardinality columns with 5-fold out-of-fold smoothed target encoding lifts every family and brings XGBoost (0.412) and LightGBM (0.411) within 0.003-0.004 PR-AUC of CatBoost native (0.415), confirming that CatBoost's margin in the main table is driven by target-aware categorical encoding rather than an algorithm effect.
+- Removing feature scaling leaves tree models unchanged (within 0.001 PR-AUC) but severely degrades elastic-net logistic regression (0.331 to 0.078) and the flat MLP (0.376 to 0.298).
 
 ## Notes on the data
 - Reporting is voluntary and the damage rate fell from 17.5% (1990) to 5.4% (2013) and 4.1-4.6% in 2014-2022 as yearly reports grew, so models estimate the probability of damage given a report.
